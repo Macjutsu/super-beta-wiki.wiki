@@ -1,4 +1,4 @@
-# S.U.P.E.R.M.A.N.
+# S.U.P.E.R.M.A.N. 4.0.0-beta1
 
 ### Software Update Policy Enforcement (with) Recursive Messaging And Notification
 
@@ -13,7 +13,7 @@ S.U.P.E.R.M.A.N. (or just `super`) is an open source script that provides admini
 ## Main Features
 
 * Fully automated (when properly configured no user authentication is needed) [macOS software update or upgrade](https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a) workflows for both Intel and Apple silicon Mac computers.
-* Customizable user interface dialogs and notifications using [IBM Notifier](https://github.com/IBM/mac-ibm-notifications).
+* Customizable user interface dialogs and notifications using [IBM Notifier 3.x](https://github.com/IBM/mac-ibm-notifications).
 * Minimizes user downtime by automatically downloading and preparing macOS system updates and upgrades before interrupting the user to restart.
 * Full support for the latest workflows including [faster macOS upgrades](https://support.apple.com/en-us/HT213471) and [Rapid Security Release (RSR) updates](https://support.apple.com/guide/deployment/manage-rapid-security-responses-dep93ff7ea78).
 * Minimizes user downtime by automatically installing non-macOS Apple software updates (Safari, Xcode, etc.) after a macOS update or upgrade restart.
