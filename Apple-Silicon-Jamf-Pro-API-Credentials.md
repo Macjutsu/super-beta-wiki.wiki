@@ -57,7 +57,6 @@ __New "beta" managed update privileges when authenticating via API roles and cli
 * Send Computer Remote Command to Download and Install OS X Update
 * Send Mobile Device Remote Command to Download and Install iOS Update
 
-__New "beta" managed update API role privileges__
 ![New "beta" managed update API role privileges](https://github.com/Macjutsu/super/blob/4.0.0-beta4/ImagesV4/JamfProPrivilegesNew.png)
 
 __New "beta" managed update privileges when authenticating via account and password:__
@@ -80,7 +79,6 @@ __Legacy managed update privileges when authenticating via API roles and clients
 * Update Managed Software Updates
 * Send Computer Remote Command to Download and Install OS X Update
 
-__Legacy managed update API role privileges__
 ![Legacy managed update API role privileges](https://github.com/Macjutsu/super/blob/4.0.0-beta4/ImagesV4/JamfProPrivilegesLegacy.png)
 
 __Legacy managed update privileges when authenticating via account and password:__
