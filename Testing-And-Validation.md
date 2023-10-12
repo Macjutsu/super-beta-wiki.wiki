@@ -63,7 +63,7 @@ As a default the `super` workflow remains paused and the dialog remains open unt
 
 If this workflow pause times out or there is no currently logged in user when `super` initially detects that there is insufficient free storage space then the `super` workflow exits and automatically tries again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior#error-deferral-timer).
 
-__Insufficient storage dialog
+__Insufficient storage dialog__
 ![Insufficient storage dialog](https://github.com/Macjutsu/super/blob/main/Images/InsufficientStorageNotification.png)
 
 ### Free Storage Space Testing Overrides
