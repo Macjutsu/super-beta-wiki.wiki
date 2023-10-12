@@ -1,10 +1,11 @@
+
 Once you have figured out which `super` options you prefer, you can deploy the settings via command line, your own custom script, or a MDM configuration profile.
 
 ## Configure via Command Line or Script
 
 The `super` script automatically installs itself (and various other accoutrements) anytime it's ran from outside its working folder /Library/Management/super/. This installation location is acceptable for most administrators so there is not a `super` option to modify this default path. However, because `super` is a `bash` script, you can easily modify the `superFOLDER="/Library/Management/super"` parameter via any text editor prior to running or deploying `super`.
 
-After installation `super` maintains a settings a settings file similar to a regular application. This means that many `super` options passed in via command line or script are automatically saved the first time you use them. For example, you only need to use the `--test-mode` option once. After that, every time you run `super` it remains in test mode until you disable it. To disable test mode you use the `--test-mode-off` option. You can find out more about `super` [test mode here](https://github.com/Macjutsu/super/wiki/Testing-And-Validation).
+After installation `super` maintains a settings a settings file similar to a regular application. This means that many `super` options passed in via command line or script are automatically saved the first time you use them. For example, you only need to use the `--test-mode` option once. After that, every time you run `super` it remains in test mode until you disable it. To disable test mode you use the `--test-mode-off` option. You can find out more about `super` [test mode here](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation).
 
 The `super` settings file default location is /Library/Management/super/com.macjutsu.super.plist. While you can technically edit this settings file directly, you should avoid this and simply use the built-in `super` options.
 
@@ -17,9 +18,9 @@ __Command option examples:__
 
 Sometimes the `super` preferences file may contain settings that are causing unexpected results, so resetting these settings can help resolve issues. For example, if you make changes to `super` settings via a MDM configuration profile, consider also using the `--reset-super` option to clear any locally cached `super` options that may cause conflicts.
 
-You can also use this option along with [the `--delete-accounts` option to delete any saved update credentials](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials#delete-all-update-credentials). In addition, you can use the `--reset-super` option along with [the `--skip-updates` option to fully disable any active or deferred `super` update workflows](https://github.com/Macjutsu/super/wiki/Update-Upgrade-Restart#skip-all-updates). With this combination of options, the `super` workflow deletes any local `super` settings, kills any existing `super` processes, and deletes the `super` LaunchDaemon.
+You can also use this option along with the [`--workflow-disable-update-check`](https://github.com/Macjutsu/super-beta-wiki/wiki/Alternate-Workflows) and [`--auth-delete-all`](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials) options to fully disable any active or deferred `super` update workflows. With this combination of options, the `super` workflow deletes any local `super` settings, kills any existing `super` processes, deletes any saved credentials, and deletes the `super` LaunchDaemon.
 
-This option can not be set via a MDM configuration profile. However, any other deferral options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.
+This option can not be set via a MDM configuration profile. However, any other deferral options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.
 
 ## MDM Configuration Profile
 

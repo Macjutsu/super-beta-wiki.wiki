@@ -1,0 +1,94 @@
+If there is no actively logged in user (the system is at the login window) then the `super` workflow automatically downloads and installs any macOS updates requiring a restart. Conversely, if a user is actively logged in and the `super` workflow has successfully downloaded an update that requires a restart, then the default behavior is to ask the user if they want to restart now or defer until later.
+
+Count deadlines allow you to specify the maximum number of deferrals allowed. There are three types of count deadlines; focus, soft, and hard. You can set a focus count deadline along with a soft count deadline or a hard count deadline. In other words, you can not have both a soft count deadline and a hard count deadline at the same time.
+
+__Count deadline dialog__
+![Count deadline dialog](https://github.com/Macjutsu/super/blob/main/Images/CountDialog.png)
+
+## Focus Count Deadline
+
+The maximum number of automatic deferrals allowed if the system is in user-enabled Focus/Do Not Disturb or when a process has requested that the display not go to sleep (for example, during an active meeting). Once the focus count deadline has been met, the update restart dialogs always appear even if the user is in Focus/Do Not Disturb.
+
+__Command option example:__  
+`--deadline-count-focus=5`
+
+__Command option disable example:__  
+`--deadline-count-focus=X`
+
+__Configuration profile example:__  
+`<key>DeadlineCountFocus</key>`  
+`<string>5</string>`
+
+The `--deadline-count-focus` deadline count must be met before the `--deadline-count-soft` or `--deadline-count-hard` deadline counters are started. Also, other maximum [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that have passed can override the focus count deadline.
+
+You should also consider setting [the `--deferral-timer-focus` option](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior), otherwise the focus deferral timer is based on [the default deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior).
+
+When using [test mode](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation), you can simulate being past the maximum focus count deadline by specifying a value of "0":  
+`--deadline-count-focus=0`
+
+## Soft Count Deadline
+
+The maximum number of user selected deferrals allowed before showing a soft deadline dialog. A soft deadline displays an interactive update restart dialog indicating that no more deferrals are allowed.
+
+__Command option example:__  
+`--deadline-count-soft=5`
+
+__Command option disable example:__  
+`--deadline-count-soft=X`
+
+__Configuration profile example:__  
+`<key>DeadlineCountSoft</key>`  
+`<string>5</string>`
+
+If you also use the `--deadline-count-focus` option then it's deadline count must be met before the `--deadline-count-soft` deadline counter is started. Also, the `--deadline-count-soft` option can not be used along with the `--deadline-count-hard` option as logically there can only be one behavior after the maximum number of user deferrals has been met. Finally, other maximum [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that have passed can override the soft count deadline.
+
+When using [test mode](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation), you can simulate being past the maximum soft count deadline by specifying a value of "0":  
+`--deadline-count-soft=0`
+
+__Soft count deadline dialog__
+![Soft count deadline dialog](https://github.com/Macjutsu/super/blob/main/Images/SoftCountDialog.png)
+
+## Hard Count Deadline
+
+The maximum number of user selected deferrals allowed before the computer automatically restarts for updates without asking the user for approval. However, the user is notified that a restart is pending.
+
+__Command option example:__  
+`--deadline-count-hard=5`
+
+__Command option disable example:__  
+`--deadline-count-hard=X`
+
+__Configuration profile example:__  
+`<key>DeadlineCountHard</key>`  
+`<string>5</string>`
+
+If you also use the `--deadline-count-focus` option then it's deadline count must be met before the `--deadline-count-hard` deadline counter is started. Also, the `--deadline-count-hard` option can not be used along with the `--deadline-count-soft` option as logically there can only be one behavior after the maximum number of user deferrals has been met. Finally, other maximum [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that have passed can override the hard count deadline.
+
+When using [test mode](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation), you can simulate being past the maximum hard count deadline by specifying a value of "0":  
+`--deadline-count-hard=0`
+
+__Hard count deadline notification__
+![Hard count deadline notification](https://github.com/Macjutsu/super/blob/main/Images/HardCountNotification.png)
+
+## Apple Silicon User Authentication
+
+On Mac computers with Apple silicon, [if user authentication credentials are needed](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials), then the user is prompted for their local password even if a soft or hard count deadline has passed.
+
+__Count deadline user authentication dialog__
+![Count deadline user authentication dialog](https://github.com/Macjutsu/super/blob/main/Images/UserAuthCountDialog.png)
+
+## Restart All Deadline Counters
+
+Use this option to restart all active deadline counters, thus allowing for the maximum number of deferrals again. This option can not be set via a MDM configuration profile.
+
+__Command option example:__  
+`--deadline-count-restart-all`
+
+## Delete All Count Deadlines
+
+Delete all locally set count deadlines, thus returning to the default behavior of an unlimited number of deferrals.
+
+__Command option example:__  
+`--deadline-count-delete-all`
+
+This option can not be set via a MDM configuration profile. However, any other deadline options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.

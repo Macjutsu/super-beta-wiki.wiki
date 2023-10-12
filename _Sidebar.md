@@ -1,49 +1,55 @@
 ## Introduction
 
-[Home](https://github.com/Macjutsu/super/wiki/Home)
+[Home](https://github.com/Macjutsu/super-beta-wiki/wiki/Home)
 
-[Requirements](https://github.com/Macjutsu/super/wiki/Requirements)
+[Requirements](https://github.com/Macjutsu/super-beta-wiki/wiki/Requirements)
 
-[Getting Started](https://github.com/Macjutsu/super/wiki/Getting-Started)
+[Getting Started](https://github.com/Macjutsu/super-beta-wiki/wiki/Getting-Started)
 
 ## Workflow Options
 
-[Update, Upgrade, & Restart](https://github.com/Macjutsu/super/wiki/Update-Upgrade-Restart)
+[Updates and Upgrades](https://github.com/Macjutsu/super-beta-wiki/wiki/Updates-And-Upgrades)
 
-[User Initiated Workflows](https://github.com/Macjutsu/super/wiki/User-Initiated-Workflows)
+[User Initiated Workflows](https://github.com/Macjutsu/super-beta-wiki/wiki/User-Initiated-Workflows)
 
-[Apple Silicon Local Credentials](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials)
-
-[Apple Silicon Jamf Pro API Credentials](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials)
+[Alternate Workflows](https://github.com/Macjutsu/super-beta-wiki/wiki/Alternate-Workflows)
 
 ## Deferrals and Deadlines
 
-[Deferral Behavior](https://github.com/Macjutsu/super/wiki/Deferral-Behavior)
+[Deferral Behavior](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior)
 
-[Deferral Count Deadlines](https://github.com/Macjutsu/super/wiki/Deferral-Count-Deadlines)
+[Count Deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines)
 
-[Deferral Day Deadlines](https://github.com/Macjutsu/super/wiki/Deferral-Days-Deadlines)
+[Days Deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines)
 
-[Deferral Date Deadlines](https://github.com/Macjutsu/super/wiki/Deferral-Date-Deadlines)
+[Date Deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines)
 
 ## Dialogs and Notifications
 
-[Display Behavior](https://github.com/Macjutsu/super/wiki/Display-Behavior)
+[Dialog Timeouts](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts)
 
-[Display Customization](https://github.com/Macjutsu/super/wiki/Display-Customization)
+[Display Behavior](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Behavior)
 
-[Display Language](https://github.com/Macjutsu/super/wiki/Display-Language)
+[Display Customization](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Customization)
+
+[Display Language](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Language)
+
+## Apple Silicon Authentication
+
+[Apple Silicon Local Credentials](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials)
+
+[Apple Silicon Jamf Pro API Credentials](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials)
 
 ## Test and Troubleshoot
 
-[Testing and Validation](https://github.com/Macjutsu/super/wiki/Testing-And-Validation)
+[Testing and Validation](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation)
 
-[Troubleshooting](https://github.com/Macjutsu/super/wiki/Troubleshooting)
+[Troubleshooting](https://github.com/Macjutsu/super-beta-wiki/wiki/Troubleshooting)
 
 ## Deployment
 
-[Configure Settings](https://github.com/Macjutsu/super/wiki/Configure-Settings)
+[Configure Settings](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-Settings)
 
-[Apple Software Update Settings](https://github.com/Macjutsu/super/wiki/Apple-Software-Update-Settings)
+[Apple Software Update Settings](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Software-Update-Settings)
 
-[Jamf Pro Deployment](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment)
+[Jamf Pro Deployment](https://github.com/Macjutsu/super-beta-wiki/wiki/Jamf-Pro-Deployment)

@@ -1,4 +1,4 @@
-# S.U.P.E.R.M.A.N. 4.0.0-beta1
+# S.U.P.E.R.M.A.N. 4.0.0-betaX
 
 ### Software Update Policy Enforcement (with) Recursive Messaging And Notification
 

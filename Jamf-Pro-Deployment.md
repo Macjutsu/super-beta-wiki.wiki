@@ -4,7 +4,7 @@ Deploying `super` via Jamf Pro requires only a single Policy but in most cases y
 
 While many of the `super` options can be deployed via either a command option or MDM configuration profile, several features of `super` can only be deployed via MDM configuration profile. Also don't forget that multiple payloads can be deployed via a single combined `super` MDM configuration profile.
 
-In addition to the configuration payloads listed on this page, you should also consider deploying [configuration payloads to manage the built-in Apple software update service](https://github.com/Macjutsu/super/wiki/Apple-Software-Update-Settings).
+In addition to the configuration payloads listed on this page, you should also consider deploying [configuration payloads to manage the built-in Apple software update service](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Software-Update-Settings).
 
 ### Profile Payload For `super` Options
 
@@ -27,9 +27,9 @@ __Custom configuration profile in Jamf Pro__
 
 ![Custom configuration profile in Jamf Pro](https://github.com/Macjutsu/super/blob/main/Images/JamfProCustomConfigProfile.png)
 
-### Profile Payload For The [Jamf Pro API Service Account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials)
+### Profile Payload For The [Jamf Pro API Service Account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials)
 
-To harden the security profile of [the Jamf Pro API service account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials) you can avoid using the "Computers Read" privilege by deploying a MDM configuration profile payload that contains the computer's Jamf Pro ID.
+To harden the security profile of [the Jamf Pro API service account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials) you can avoid using the "Computers Read" privilege by deploying a MDM configuration profile payload that contains the computer's Jamf Pro ID.
 
 As you can see, the Jamf Pro ID setting `JSSID` is part of the same `com.macjutsu.super` preference domain used for all other managed `super` settings. Obviously this setting can ride along with the rest of the `super` settings the same configuration payload.
 
@@ -37,9 +37,9 @@ __Computer JSSID configuration profile in Jamf Pro__
 
 ![Computer JSSID configuration profile in Jamf Pro](https://github.com/Macjutsu/super/blob/main/Images/JamfProIDConfigProfile.png)
 
-### Profile Payload For [Creating a `super` Service Account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials)
+### Profile Payload For [Creating a `super` Service Account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials)
 
-If you want `super` to [create a local service account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials) via Jamf Pro you must also deploy a [Privacy Preferences Policy Control (PPPC) configuration payload](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a). Specifically, you must allow the "SystemPolicySysAdminFiles" privilege for the `/usr/local/jamf/bin/jamf` and `com.jamf.management.Jamf` application identifiers.
+If you want `super` to [create a local service account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials) via Jamf Pro you must also deploy a [Privacy Preferences Policy Control (PPPC) configuration payload](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a). Specifically, you must allow the "SystemPolicySysAdminFiles" privilege for the `/usr/local/jamf/bin/jamf` and `com.jamf.management.Jamf` application identifiers.
 
 Again, the `super` repository contains a complete [example MDM Configuration Profile](https://github.com/Macjutsu/super/blob/main/Example-MDM/Super-Service-Account-Jamf-Pro-PPPC.mobileconfig) to allow Jamf Pro to create the `super` service account. After the creation of the local `super` service account on the system, you can remove this configuration payload.
 
@@ -67,9 +67,9 @@ Here are a few tips to get the most of `super` when deploying via Jamf Pro:
 
 * Avoid adding an inventory collection to your `super` Policy. This is to prevent an issue where the `softwareupdate` process hangs when multiple processes (the `jamf` binary and `super`) are simultaneously asking for a list of updates.
 
-* You can have a Policy run `super` on a regular schedule or you can use the `--recheck-defer` option in `super`, or you can use a combination of both methods.
+* The default `super` workflow automatically relaunches itself. However, if you desire greater control over how often `super` relaunches it self you can have a Jamf Pro Policy relaunch `super` as well.
 
-* To only install `super` locally (and not start any updates) via Policy, use the `--skip-updates` option in the Policy Script Parameters. Then when you are ready to start the `super` update workflow change the option to `--skip-updates-off` and have the Policy run again.
+* To only install `super` locally (and not start any updates) via Policy, use the `--workflow-disable-update-check` option in the Policy Script Parameters. Then when you are ready to start the `super` update workflow change the option to `--workflow-disable-update-check-off` and have the Policy run again.
 
 * If you make changes to `super` settings via configuration profile, consider also using the `--reset-super` option in Policy Script Parameters to clear any locally cached `super` options that may cause conflicts.
 

@@ -1,34 +1,27 @@
-The best way to get started with S.U.P.E.R.M.A.N. (or just `super`) is to use it locally via command line. This allows you to try different `super` options and view the `super.log` feedback in real time.
+The best way to get started with S.U.P.E.R.M.A.N. (or just `super`) is to test it locally via command line. This allows you to try different `super` options and view the `super.log` feedback in real time.
 
-## Run `super` Locally
+## Testing `super` Locally
 
 1. Download the main version `super` [from here](https://github.com/Macjutsu/super/blob/main/super), or a potentially newer version from the [releases page](https://github.com/Macjutsu/super/releases).
 2. Give the downloaded `super` script file the appropriate execute permissions: `sudo chmod a+x ~/Downloads/super`
-3. Run `super` with root permissions. If you only want `super` to prepare itself for testing then use the `--usage` option:  
-`sudo ~/Downloads/super --usage`
+3. `super` must run with root permissions, and the test mode is enabled with the `--test-mode` option:  
+`sudo ~/Downloads/super --test-mode`
 4. The `super` script automatically installs itself (and various other accoutrements) anytime it's ran from outside its working folder /Library/Management/super/.
-5. After installation, `super` can be started from the command line (Terminal.app) with simply: `sudo super`
+5. After `super` installs itself, it automatically restarts in test mode and after a few moments a test "Restart or Defer" dialog should appear.
+6. Clicking "Restart" button does not restart your computer, but it does show the additional dialogs or notifications as it would appear to the user if a real macOS update was going to be installed.
 
-__Installing via Terminal__
-![Installing via Terminal](https://github.com/Macjutsu/super/blob/main/Images/InstallingTerminal.png)
+__Getting Started__
 
-## Experiment With Test Mode
+![Getting Started](https://github.com/Macjutsu/super/blob/4.0.0-beta4/ImagesV4/GettingStarted.png)
 
-As a default, `super` attempts to update the system. However, you can use the `--test-mode` option to experiment with all the other `super` options without actually applying any software updates.
+## Getting Started Tips
 
-Detailed documentation regarding the `--test-mode` option can be [found here](https://github.com/Macjutsu/super/wiki/Testing-And-Validation).
+* When `super` runs it maintains a settings file similar to a regular application. For example, you only need to use the `--test-mode` option once. After that, every time you run `super` it remains in test mode until you disable it via the `--test-mode-off` option.
 
-__Test mode via Terminal__
-![Test mode via Terminal](https://github.com/Macjutsu/super/blob/main/Images/TestModeTerminal.png)
+* You can continue to use `super` in test mode to experiment with all the other options without actually applying any software updates. Even though software updates are simulated, all other options (including authentication options) behave as they would in production.
 
-## Configure `super` Settings
+* You can list all possible `super` options by using the `super --usage` option. You can also open your default browser to this `super` wiki by using the `super --help` option.
 
-When `super` runs it maintains a settings file similar to a regular application. This means that many `super` options passed in via command line or script are automatically saved the first time you use them. For example, you only need to use the `--test-mode` option once. After that, every time you run `super` it remains in test mode until you disable it. To disable test mode you would then use the `--test-mode-off` option.
+* The default `super` (and test mode) workflow only attempts macOS minor updates. Check out [the full test mode documentation](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation) to try other workflows.
 
-Detailed documentation regarding the deployment of `super` settings can be [found here](https://github.com/Macjutsu/super/wiki/Configure-Settings).
-
-## Uninstall `super`
-
-The [Super-Friends folder contains a `Remove-Super.sh` script](https://github.com/Macjutsu/super/blob/main/Super-Friends/Remove-super.sh) that deletes all `super` related items except for the `erase-install.sh` items used to facilitate macOS upgrade workflows.
-
-However, if `erase-isntall.sh` was used as part of a macOS upgrade workflow it too can be easily removed by deleting the contents of the /Library/Management/erase-install/ folder.
+* If you want to uninstall `super` you can do so via [the `Remove-super.sh` script in the Super-Friends folder](https://github.com/Macjutsu/super/blob/main/Super-Friends/Remove-super.sh).
