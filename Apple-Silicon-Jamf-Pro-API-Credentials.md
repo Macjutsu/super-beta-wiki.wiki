@@ -148,7 +148,7 @@ You can use any combination of the following user authentication MDM failover ty
 - Fail over if the MDM workflow fails and a soft deadline has passed:  
 `--auth-mdm-failover-to-user=SOFT`
 
-- Fail over if the MDM workflow fails during an install now workflow:  
+- Fail over if the MDM workflow fails during the install now workflow:  
 `--auth-mdm-failover-to-user=INSTALLNOW`
 
 - Fail over if `super` has detected a problem with the computer's bootstrap token escrow:  

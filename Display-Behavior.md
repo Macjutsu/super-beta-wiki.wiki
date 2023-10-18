@@ -29,7 +29,7 @@ You can use any combination of the following display unmovable types:
 - Disable the user's ability to move dialogs or notifications if a hard deadline has passed:  
 `--display-unmovable=HARD`
 
-- Disable the user's ability to move dialogs or notifications during an install now workflow:  
+- Disable the user's ability to move dialogs or notifications during the install now workflow:  
 `--display-unmovable=INSTALLNOW`
 
 - Disable the user's ability to move the restart or defer dialog:  
@@ -73,7 +73,7 @@ You can use any combination of the following display hide background types:
 - Hide the background while displaying dialogs or notifications if a hard deadline has passed:  
 `--display-hide-background=HARD`
 
-- Hide the background while displaying dialogs or notifications during an install now workflow:  
+- Hide the background while displaying dialogs or notifications during the install now workflow:  
 `--display-hide-background=INSTALLNOW`
 
 - Hide the background while displaying the restart or defer dialog:  
@@ -112,7 +112,7 @@ You can use any combination of the following display silently types:
 - Do not play the system alert sound when opening dialogs and notifications if a hard deadline has passed:  
 `--display-silently=HARD`
 
-- Do not play the system alert sound when opening dialogs and notifications during an install now workflow:  
+- Do not play the system alert sound when opening dialogs and notifications during the install now workflow:  
 `--display-silently=INSTALLNOW`
 
 - Do not play the system alert sound when opening the restart or defer dialog:  
@@ -126,3 +126,34 @@ You can use any combination of the following display silently types:
 
 - Do not play the system alert sound when opening the insufficient storage dialog:  
 `--display-silently=STORAGE`
+
+## Display Notifications Centered
+
+Display `super` notifications in the center of the screen.
+
+__Command option example:__  
+`--display-notifications-centered=ALWAYS,SOFT,HARD,INSTALLNOW`
+
+__Command option disable example:__  
+`--display-notifications-centered=X`
+
+__Configuration profile example:__  
+`<key>DisplayNotificationsCentered</key>`  
+`<string>ALWAYS,SOFT,HARD,INSTALLNOW</string>`
+
+Using this option overrides the default behavior of `super` notifications displaying in the top-right corner of the screen.
+
+You can use any combination of the following display silently types:
+
+- Display all notifications in the center of the screen:  
+`--display-notifications-centered=ALWAYS`
+
+- Display notifications in the center of the screen if a soft deadline has passed:  
+`--display-notifications-centered=SOFT`
+
+- Display notifications in the center of the screen if a hard deadline has passed:  
+`--display-notifications-centered=HARD`
+
+- Display notifications in the center of the screen during the install now workflow:  
+`--display-notifications-centered=INSTALLNOW`
+

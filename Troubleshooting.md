@@ -19,6 +19,8 @@ As you can see from this super.log example, the beginning of the log line entry 
 
 While the super.log can appear daunting, you can easily narrow your troubleshooting scope by searching for the phrases "Warning" or "Error" in the super.log. The built-in macOS Console.app is not only the default application for the ".log" file type, it also has great text search and filter functionality.
 
+Older `super` logs can be found in .zip archives in the /Library/Management/super/logs/archive/ folder. Anytime a `super` log file grows to be more than 1 KB in size, all the current `super` logs are archived and new "empty" logs are started. You may also find an archive of logs for older versions of `super` (with a file name containing "legacy"). The `super` workflow never deletes any log file or log archive.
+
 ## Open `super` Logs in Console
 
 If you are logged into the macOS GUI, this option automatically opens all available `super` generated logs in the Console.app. This option can not be set via a MDM configuration profile.
