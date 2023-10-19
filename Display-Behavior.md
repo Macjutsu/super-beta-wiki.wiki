@@ -58,7 +58,7 @@ __Configuration profile example:__
 `<key>DisplayUnmovable</key>`  
 `<string>ALWAYS,SOFT,HARD,INSTALLNOW,DEFER,USERAUTH,POWER</string>`
 
-Using this option hides all other windows (including full screen mode) and the background (via blur effect) while displaying `super` dialogs and notifications.
+Using this option hides all other windows (including full screen mode) and the background via blur effect while displaying `super` dialogs and notifications.
 
 Note that it's not possible to hide the background while displaying the insufficient storage dialog. This is because it would prevent user from being able to access the built-in macOS Storage Settings (or Storage Manager on older macOS systems) to assist the user in removing unnecessary items.
 
