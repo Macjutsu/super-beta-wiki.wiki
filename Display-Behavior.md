@@ -16,7 +16,7 @@ __Configuration profile example:__
 `<key>DisplayUnmovable</key>`  
 `<string>ALWAYS,SOFT,HARD,INSTALLNOW,DEFER,USERAUTH,POWER,STORAGE</string>`
 
-Using this option disables the default behavior of allowing the user to move (by clicking and dragging from the titlebar) `super` dialogs and notifications.
+Using this option disables the default behavior of allowing the user to move (by clicking and dragging from the titlebar) `super` dialogs and notifications. However, a user can still ignore the `super` dialog or notification if they enter full-screen mode after notifications or dialogs appear. Consider also using the `--display-hide-background` option to avoid this issue.
 
 You can use any combination of the following display unmovable types:
 
@@ -58,7 +58,7 @@ __Configuration profile example:__
 `<key>DisplayUnmovable</key>`  
 `<string>ALWAYS,SOFT,HARD,INSTALLNOW,DEFER,USERAUTH,POWER</string>`
 
-Using this option hides the background (via blur effect) while displaying `super` dialogs and notifications.
+Using this option hides all other windows (including full screen mode) and the background (via blur effect) while displaying `super` dialogs and notifications.
 
 Note that it's not possible to hide the background while displaying the insufficient storage dialog. This is because it would prevent user from being able to access the built-in macOS Storage Settings (or Storage Manager on older macOS systems) to assist the user in removing unnecessary items.
 
