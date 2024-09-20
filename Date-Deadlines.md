@@ -19,11 +19,11 @@ __Configuration profile example:__
 `<key>FocusDate</key>`  
 `<string>2022-09-03:12:00</string>`
 
-At a minimum, you must always specify "year-month-day". Hours are represented by a 24-hour clock, and any non-specified hours or minutes are rounded to "00". When used along with the `--deadline-date-soft` or `--deadline-date-hard` options, logically the `--deadline-date-focus` value must always be the earliest in time. Also, other maximum [count deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines) or [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) that have passed can override the focus date deadline.
+At a minimum, you must always specify "year-month-day". Hours are represented by a 24-hour clock, and any non-specified hours or minutes are rounded to "00". When used along with the `--deadline-date-soft` or `--deadline-date-hard` options, logically the `--deadline-date-focus` value must always be the earliest in time. Also, other maximum [count deadlines](https://github.com/Macjutsu/super/wiki/Count-Deadlines) or [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines) that have passed can override the focus date deadline.
 
-You should also consider setting [the `--deferral-timer-focus` option](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior), otherwise the focus deferral timer is based on [the default deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior).
+You should also consider setting [the `--deferral-timer-focus` option](https://github.com/Macjutsu/super/wiki/Deferral-Behavior), otherwise the focus deferral timer is based on [the default deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior).
 
-When using [test mode](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation), you can simulate being past the focus date deadline by using a date and time value in the past:  
+When using [test mode](https://github.com/Macjutsu/super/wiki/Testing-And-Validation), you can simulate being past the focus date deadline by using a date and time value in the past:  
 `--deadline-date-focus=2020-01-01`
 
 ## Soft Date Deadline
@@ -40,11 +40,11 @@ __Configuration profile example:__
 `<key>SoftDate</key>`  
 `<string>2022-09-05:12:00</string>`
 
-At a minimum, you must always specify "year-month-day". Hours are represented by a 24-hour clock, and any non-specified hours or minutes are rounded to "00". When used along with the `--deadline-date-focus` or `--deadline-date-hard` options, logically the `--deadline-date-soft` value must always be after the `--deadline-date-focus` in time but before the `--deadline-date-hard` in time. Also, other maximum [count deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines) or [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) that have passed can override the soft date deadline.
+At a minimum, you must always specify "year-month-day". Hours are represented by a 24-hour clock, and any non-specified hours or minutes are rounded to "00". When used along with the `--deadline-date-focus` or `--deadline-date-hard` options, logically the `--deadline-date-soft` value must always be after the `--deadline-date-focus` in time but before the `--deadline-date-hard` in time. Also, other maximum [count deadlines](https://github.com/Macjutsu/super/wiki/Count-Deadlines) or [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines) that have passed can override the soft date deadline.
 
-The date and time display can also be [customized via script parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Language).
+The date and time display can also be [customized via script parameters](https://github.com/Macjutsu/super/wiki/Display-Language).
 
-When using [test mode](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation), you can simulate being past the soft date deadline by using a date and time value in the past:  
+When using [test mode](https://github.com/Macjutsu/super/wiki/Testing-And-Validation), you can simulate being past the soft date deadline by using a date and time value in the past:  
 `--deadline-date-soft=2020-01-03`
 
 __Soft date deadline dialog__
@@ -65,11 +65,11 @@ __Configuration profile example:__
 `<string>2022-09-07:12:00</string>`
 
 At a minimum, you must always specify "year-month-day". Hours are represented by a 24-hour clock, and any non-specified hours or minutes are rounded to "00". When used along with the `--deadline-date-focus` or `--deadline-date-soft` options, the  
-`--deadline-date-hard` value must always be the latest in time. Also, other maximum [count deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines) or [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) that have passed can override the hard date deadline.
+`--deadline-date-hard` value must always be the latest in time. Also, other maximum [count deadlines](https://github.com/Macjutsu/super/wiki/Count-Deadlines) or [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines) that have passed can override the hard date deadline.
 
-The date and time display can also be [customized via script parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Language).
+The date and time display can also be [customized via script parameters](https://github.com/Macjutsu/super/wiki/Display-Language).
 
-When using [test mode](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation), you can simulate being past the hard date deadline by using a date and time value in the past:  
+When using [test mode](https://github.com/Macjutsu/super/wiki/Testing-And-Validation), you can simulate being past the hard date deadline by using a date and time value in the past:  
 `--deadline-date-hard=2020-01-07`
 
 __Hard date deadline notification__
@@ -77,7 +77,7 @@ __Hard date deadline notification__
 
 ## Apple Silicon User Authentication
 
-On Mac computers with Apple silicon, [if user authentication credentials are needed](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials), then the user is prompted for their local password even if a soft or hard date deadline has passed.
+On Mac computers with Apple silicon, [if user authentication credentials are needed](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials), then the user is prompted for their local password even if a soft or hard date deadline has passed.
 
 __Date deadline user authentication dialog__
 ![Date deadline user authentication dialog](https://github.com/Macjutsu/super/blob/main/Images/UserAuthDateDialog.png)
@@ -89,4 +89,4 @@ Delete all locally set date deadlines, thus returning to the default of no date 
 __Command option example:__  
 `--deadline-date-delete-all`
 
-This option can not be set via a MDM configuration profile. However, any other deadline options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.
+This option can not be set via a MDM configuration profile. However, any other deadline options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.

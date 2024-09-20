@@ -36,7 +36,7 @@ __DO NOT USE this option if you want to perform macOS updates or upgrades. This 
 
 This option is most commonly used for a workflow where you only want to install the `super` items without actually starting a macOS update or upgrade workflow.
 
-This option can also be used along with the `--workflow-jamf-policy-triggers` and/or `--workflow-restart-without-updates` options to take advantage of dialogs, notifications, deferrals, and deadline workflows provided by `super`. Obviosuly, the `--workflow-disable-update-check` option option can not be used along with the `--workflow-only-download` options.
+This option can also be used along with the `--workflow-jamf-policy-triggers` and/or `--workflow-restart-without-updates` options to take advantage of dialogs, notifications, deferrals, and deadline workflows provided by `super`. Obviously, the `--workflow-disable-update-check` option option can not be used along with the `--workflow-only-download` options.
 
 Lastly, you can use the `--workflow-disable-update-check` option along with the `--reset-super` and `--auth-delete-all` options to fully disable any active or deferred `super` update workflows. With this combination of options, the `super` workflow deletes any local `super` settings, kills any existing `super` processes, deletes any saved credentials, and deletes the `super` LaunchDaemon.
 
@@ -91,7 +91,7 @@ __Command option disable example:__
 `--workflow-restart-without-updates-off`
 
 __Configuration profile example:__  
-`<key>WorkflowDisableRelaunch</key>`  
+`<key>WorkflowRestartWithoutUpdates</key>`  
 `<true/>`
 
 __DO NOT USE this option if you want to perform macOS updates or upgrades. This option is literally designed for the case when you do not want to perform a macOS update but you still want to enforce a system restart.__

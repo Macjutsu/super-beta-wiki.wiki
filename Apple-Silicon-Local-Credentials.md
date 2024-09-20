@@ -2,9 +2,9 @@ __Even with root privileges `super` can not enforce software updates on Mac comp
 
 For Mac computers with Apple silicon `super` supports a local software update enforcement workflow via the `softwareupdate` command. To facilitate the required update credential `super` supports three methods; prompt the end user to save their password, or save the credentials of an existing local account, or create a local `super` service account.
 
-Alternately, for Mac computers with Apple silicon on macOS 11.5 or later, `super` also supports a MDM push software update or upgrade workflow via [Jamf Pro API credentials](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials). However, due to the increased complexity of the MDM workflow, locally authenticated `softwareupdate` workflows are more reliable and performant.
+Alternately, for Mac computers with Apple silicon on macOS 11.5 or later, `super` also supports a MDM push software update or upgrade workflow via [Jamf Pro API credentials](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials). However, due to the increased complexity of the MDM workflow, locally authenticated `softwareupdate` workflows are more reliable and performant.
 
-__Only one Apple silicon authentication method is allowed at a time. If you specify multiple authentication methods then the priority order is as follows; local end user's password, then an existing local account, then the local `super` service account, Jamf Pro API client/secret credentials, and finally Jamf Pro API username/password credentials.__
+__Only one Apple silicon authentication method is allowed at a time. If you specify multiple authentication methods then only one will be saved via the priority order as follows; local end user's password, then an existing local account, then the local `super` service account, Jamf Pro API client/secret credentials, and finally Jamf Pro API username/password credentials.__
 
 ## Authenticate via End User's Account
 
@@ -38,7 +38,7 @@ __Command option example:__
 
 These credentials can not be set via a MDM configuration profile as doing so would make them visible to any macOS user in System Settings (or System Preferences). These credentials are encoded in base64 format and then stored in the the System keychain. Although these credentials are not stored in "clear text", any local administrator can access the base64 encoded strings in the System keychain.
 
-When deploying `super` using the command line, if either the account name or password contains any special characters or spaces then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Jamf-Pro-Deployment#jamf-pro-policy) do not use single quotes.
+When deploying `super` using the command line, if either the account name or password contains any special characters or spaces then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment#jamf-pro-policy) do not use single quotes.
 
 __Jamf Pro Policy Script Parameters example:__  
 `--auth-local-account=labadmin`  
@@ -54,7 +54,7 @@ __Command options example:__
 
 These credentials can not be set via a MDM configuration profile as doing so would make them visible to any macOS user in System Settings (or System Preferences). These credentials are only used temporarily for the creation of a local `super` service account. In other words, these credentials are not saved to the computer. However, the credentials for the resulting local `super` service account are encoded in base64 format and then stored in the the System keychain. Although these credentials are not stored in "clear text", any local administrator can access the base64 encoded strings in the System keychain.
 
-When deploying `super` using the command line, if either the account name or password contains any special characters or spaces then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Jamf-Pro-Deployment#jamf-pro-policy) do not use single quotes.
+When deploying `super` using the command line, if either the account name or password contains any special characters or spaces then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment#jamf-pro-policy) do not use single quotes.
 
 __Jamf Pro Policy Script Parameters Example:__  
 `--auth-service-add-via-admin-account=macadmin`  
@@ -82,7 +82,7 @@ The attempt to create a local `super` service account triggers a [privacy author
 
 You can avoid this dialog by deploying a [Privacy Preferences Policy Control (PPPC) configuration payload](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a). Specifically, you must allow the process that starts `super` the "SystemPolicySysAdminFiles" privilege.
 
-Detailed documentation regarding the deployment of a MDM configuration profile that allows Jamf Pro to automatically create the `super` service account can be [found here](https://github.com/Macjutsu/super-beta-wiki/wiki/Jamf-Pro-Deployment).
+Detailed documentation regarding the deployment of a MDM configuration profile that allows Jamf Pro to automatically create the `super` service account can be [found here](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment).
 
 ### Custom Local `super` Service Account
 
@@ -98,7 +98,7 @@ Using the `--auth-service-account` option overrides both the default service acc
 
 These credentials can not be set via a MDM configuration profile as doing so would make them visible to any macOS user in System Settings (or System Preferences). However, the credentials for the resulting local `super` service account are encoded in base64 format and then stored in the the System keychain. Although these credentials are not stored in "clear text", any local administrator can access the base64 encoded strings in the System keychain.
 
-When deploying `super` using the command line, if either the account name or password contains any special characters or spaces then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Jamf-Pro-Deployment#jamf-pro-policy) do not use single quotes.
+When deploying `super` using the command line, if either the account name or password contains any special characters or spaces then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment#jamf-pro-policy) do not use single quotes.
 
 __Jamf Pro Policy Script Parameters example:__  
 `--auth-service-account=updateuser`  

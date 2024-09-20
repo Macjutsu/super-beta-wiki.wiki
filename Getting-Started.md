@@ -9,10 +9,11 @@ The best way to get started with S.U.P.E.R.M.A.N. (or just `super`) is to test i
 4. The `super` script automatically installs itself (and various other accoutrements) anytime it's ran from outside its working folder /Library/Management/super/.
 5. After `super` installs itself, it automatically restarts in test mode and after a few moments a test "Restart or Defer" dialog should appear.
 6. Clicking "Restart" button does not restart your computer, but it does show the additional dialogs or notifications as it would appear to the user if a real macOS update was going to be installed.
+7. Once installed, you can use `super` like any other built-in command line tool. To test the workflow again or try other options, simply start with `sudo super` in the Terminal.
 
 __Getting Started__
 
-![Getting Started](https://github.com/Macjutsu/super/blob/4.0.0-beta4/ImagesV4/GettingStarted.png)
+![Getting Started](https://github.com/Macjutsu/super/blob/main/ImagesV4/GettingStarted.png)
 
 ## Getting Started Tips
 
@@ -22,6 +23,6 @@ __Getting Started__
 
 * You can list all possible `super` options by using the `super --usage` option. You can also open your default browser to this `super` wiki by using the `super --help` option.
 
-* The default `super` (and test mode) workflow only attempts macOS minor updates. Check out [the full test mode documentation](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation) to try other workflows.
+* The default `super` (and test mode) workflow only attempts macOS minor updates. Check out [the full test mode documentation](https://github.com/Macjutsu/super/wiki/Testing-And-Validation) to try other workflows.
 
 * If you want to uninstall `super` you can do so via [the `Remove-super.sh` script in the Super-Friends folder](https://github.com/Macjutsu/super/blob/main/Super-Friends/Remove-super.sh).
