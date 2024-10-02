@@ -14,12 +14,9 @@ __Configuration profile example:__
 `<key>TestMode</key>`  
 `<true/>`
 
-When `super` is in test mode, it does not check for software updates or upgrades. Notifications in test mode only remain open for 10 seconds before `super` moves on with the workflow. However, you can change this duration via the `--test-mode-timeout` option as documented later on this page. Also, note that test mode will temporarily override any [interactive dialog timeouts](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts).
+When `super` is in test mode, it does not check for software updates or upgrades. Notifications in test mode only remain open for 10 seconds before `super` moves on with the workflow. However, you can change this duration via the `--test-mode-timeout` option as documented later on this page. Also, note that test mode will temporarily override any [interactive dialog timeouts](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts).
 
 Because the test mode workflow does not actually check for available updates or upgrades, all macOS version numbers displayed in test mode are based on the current macOS version of the system.
-
-__Test mode via Terminal__
-![Test mode via Terminal](https://github.com/Macjutsu/super/blob/main/Images/TestModeTerminal.png)
 
 ### Changing Test Mode Behavior
 
@@ -51,7 +48,7 @@ __Configuration profile example:__
 `<key>TestModeTimeout</key>`  
 `<string>30</string>`
 
-Using this option overrides the default test mode timeout of 10 seconds. Timeouts less than 10 seconds or more than 120 seconds (2 minutes) are rounded accordingly. Also, note that this timeout will temporarily override any [interactive dialog timeouts](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts).
+Using this option overrides the default test mode timeout of 10 seconds. Timeouts less than 10 seconds or more than 120 seconds (2 minutes) are rounded accordingly. Also, note that this timeout will temporarily override any [interactive dialog timeouts](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts).
 
 ## Free Storage Space Validation
 
@@ -59,12 +56,9 @@ Prior to downloading and installing macOS updates or upgrades `super` validates 
 
 If there is not adequate free storage space, and a user is currently logged in, the workflow is paused while `super` displays an insufficient storage dialog encouraging the user to remove unnecessary items. This also opens the built-in macOS Storage Settings (or Storage Manager on older macOS systems) to assist the user in removing unnecessary items.
 
-As a default the `super` workflow remains paused and the dialog remains open until there is enough free storage space to continue with the workflow. Alternately you can also set an [interactive dialog timeout](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts), in which case a timer is also displayed in the dialog.
+As a default the `super` workflow remains paused and the dialog remains open until there is enough free storage space to continue with the workflow. Alternately you can also set an [interactive dialog timeout](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts), in which case a timer is also displayed in the dialog.
 
-If this workflow pause times out or there is no currently logged in user when `super` initially detects that there is insufficient free storage space then the `super` workflow exits and automatically tries again later based on the [error deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior#error-deferral-timer).
-
-__Insufficient storage dialog__
-![Insufficient storage dialog](https://github.com/Macjutsu/super/blob/main/Images/InsufficientStorageNotification.png)
+If this workflow pause times out or there is no currently logged in user when `super` initially detects that there is insufficient free storage space then the `super` workflow exits and automatically tries again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior#error-deferral-timer).
 
 ### Free Storage Space Testing Overrides
 
@@ -96,12 +90,9 @@ You can set the free storage space testing overrides to any whole number (repres
 
 For portable Mac computers `super` validates that the system is either connected to a power adapter or that the battery is sufficiently charged (20% for Apple silicon, 50% for Intel) before attempting to install macOS updates or upgrades. If the battery level is below this requirement, and a user is currently logged in, the workflow is paused and `super` displays an insufficient power dialog encouraging the user to attach the computer to a power adapter.
 
-As a default the `super` workflow remains paused and the dialog remains open until the user connects a power adapter. Alternately you can also set an [interactive dialog timeout](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts), in which case a timer is also displayed in the dialog.
+As a default the `super` workflow remains paused and the dialog remains open until the user connects a power adapter. Alternately you can also set an [interactive dialog timeout](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts), in which case a timer is also displayed in the dialog.
 
-If this workflow pause times out or there is no currently logged in user when `super` initially detects that there is insufficient battery power then the workflow exits and automatically tries again later based on the [error deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior#error-deferral-timer).
-
-__Power required dialog__
-![Power required dialog](https://github.com/Macjutsu/super/blob/main/Images/InsufficientPowerNotification.png)
+If this workflow pause times out or there is no currently logged in user when `super` initially detects that there is insufficient battery power then the workflow exits and automatically tries again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior#error-deferral-timer).
 
 ### Battery Level Testing Override
 
@@ -128,6 +119,6 @@ __Command option examples:__
 
 Sometimes the `super` preferences file may contain settings that are causing unexpected results, so resetting these settings can help resolve issues. For example, if you make changes to `super` settings via a MDM configuration profile, consider also using the `--reset-super` option to clear any locally cached `super` options that may cause conflicts.
 
-You can also use this option along with [the `--auth-delete-all` option to delete any saved update credentials](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials#delete-all-update-credentials). In addition, you can use the `--reset-super` option along with [the `--workflow-disable-update-check` option to fully disable any active or deferred Apple software update workflows](https://github.com/Macjutsu/super/wiki/Update-Upgrade-Restart#skip-all-updates).
+You can also use this option along with [the `--auth-delete-all` option to delete any saved update credentials](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials#delete-all-update-credentials). In addition, you can use the `--reset-super` option along with [the `--workflow-disable-update-check` option to fully disable any active or deferred Apple software update workflows](https://github.com/Macjutsu/super-beta-wiki/wiki/Update-Upgrade-Restart#skip-all-updates).
 
-This option can not be set via a MDM configuration profile. However, any other options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.
+This option can not be set via a MDM configuration profile. However, any other options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.

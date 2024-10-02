@@ -4,7 +4,7 @@ Deploying `super` via Jamf Pro requires only a single Policy but in most cases y
 
 While many of the `super` options can be deployed via either a command option or MDM configuration profile, several features of `super` can only be deployed via MDM configuration profile. Also don't forget that multiple payloads can be deployed via a single combined `super` MDM configuration profile.
 
-In addition to the configuration payloads listed on this page, you should also consider deploying [configuration payloads to manage the built-in Apple software update service](https://github.com/Macjutsu/super/wiki/Apple-Software-Update-Settings).
+In addition to the configuration payloads listed on this page, you should also consider deploying [configuration payloads to manage the built-in Apple software update service](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Software-Update-Settings).
 
 ### Profile Payload For `super` Options
 
@@ -23,41 +23,23 @@ __DO NOT DEPLOY the "all options" examples as is. It is for example only and con
 
 The ".plist" examples need to be inserted into a new MDM configuration profile payload, whereas the ".mobileconfig" examples are already complete. Consult with the [Jamf Pro documentation](https://learn.jamf.com/bundle/jamf-pro-documentation-current/page/Computer_Configuration_Profiles.html) for details regarding importing custom configuration profile settings.
 
-__Custom configuration profile in Jamf Pro__
+### Profile Payload For The [Jamf Pro API Service Account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials)
 
-![Custom configuration profile in Jamf Pro](https://github.com/Macjutsu/super/blob/main/Images/JamfProCustomConfigProfile.png)
-
-### Profile Payload For The [Jamf Pro API Service Account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials)
-
-To harden the security profile of [the Jamf Pro API service account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials) you can avoid using the "Computers Read" privilege by deploying a MDM configuration profile payload that contains the computer's Jamf Pro ID.
+To harden the security profile of [the Jamf Pro API service account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials) you can avoid using the "Computers Read" privilege by deploying a MDM configuration profile payload that contains the computer's Jamf Pro ID.
 
 As you can see, the Jamf Pro ID setting `JSSID` is part of the same `com.macjutsu.super` preference domain used for all other managed `super` settings. Obviously this setting can ride along with the rest of the `super` settings the same configuration payload.
 
-__Computer JSSID configuration profile in Jamf Pro__
+### Profile Payload For [Creating a `super` Service Account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials)
 
-![Computer JSSID configuration profile in Jamf Pro](https://github.com/Macjutsu/super/blob/main/Images/JamfProIDConfigProfile.png)
-
-### Profile Payload For [Creating a `super` Service Account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials)
-
-If you want `super` to [create a local service account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials) via Jamf Pro you must also deploy a [Privacy Preferences Policy Control (PPPC) configuration payload](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a). Specifically, you must allow the "SystemPolicySysAdminFiles" privilege for the `/usr/local/jamf/bin/jamf` and `com.jamf.management.Jamf` application identifiers.
+If you want `super` to [create a local service account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials) via Jamf Pro you must also deploy a [Privacy Preferences Policy Control (PPPC) configuration payload](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a). Specifically, you must allow the "SystemPolicySysAdminFiles" privilege for the `/usr/local/jamf/bin/jamf` and `com.jamf.management.Jamf` application identifiers.
 
 Again, the `super` repository contains a complete [example MDM Configuration Profile](https://github.com/Macjutsu/super/blob/main/Example-MDM/Super-Service-Account-Jamf-Pro-PPPC.mobileconfig) to allow Jamf Pro to create the `super` service account. After the creation of the local `super` service account on the system, you can remove this configuration payload.
-
-__PPPC configuration profile in Jamf Pro__
-
-![PPPC configuration profile in Jamf Pro](https://github.com/Macjutsu/super/blob/main/Images/JamfProPPPCConfigProfile1.png)
-
-![PPPC configuration profile in Jamf Pro](https://github.com/Macjutsu/super/blob/main/Images/JamfProPPPCConfigProfile2.png)
 
 ## Jamf Pro Policy
 
 The Jamf Pro Policy to deploy `super` only needs the script as-is but you should also consider populating the Script Parameters. Specifically, any Apple silicon update credentials must be passed in via the Policy Script Parameters. 
 
 You can only pass in one `super` option per Policy Script Parameter. Thus, if you want to deploy more than eight `super` options you must also deploy a MDM configuration profile as documented previously on this page.
-
-__A `super` Policy in Jamf Pro__
-
-![A `super` Policy in Jamf Pro](https://github.com/Macjutsu/super/blob/main/Images/JamfProPolicy.png)
 
 ## Jamf Pro Deployment Best Practices
 

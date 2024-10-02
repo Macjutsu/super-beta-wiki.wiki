@@ -1,4 +1,6 @@
-First, it's important to understand that when there is no actively logged in user, the `super` workflow automatically continues (to install and/or restart) without any user interaction. However, [the default `super` workflow when there is an actively logged in user](https://github.com/Macjutsu/super/wiki/Deferral-Behavior) is not ideal if you want to immediately start installing and/or restart. For example, if you prefer to have your `super` workflow initiated by the user using a management tool like [Jamf Pro's Self Service](https://learn.jamf.com/bundle/jamf-pro-documentation-current/page/Jamf_Self_Service_for_macOS.html) then you need to enable additional `super` options for the best user experience.
+First, it's important to understand that when there is no actively logged in user, the `super` workflow automatically continues (to install and/or restart) without any user interaction. However, [the default `super` workflow when there is an actively logged in user](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior) is not ideal if you want to immediately start installing and/or restart. For example, if you prefer to have your `super` workflow initiated by the user using a management tool like [Jamf Pro's Self Service](https://learn.jamf.com/bundle/jamf-pro-documentation-current/page/Jamf_Self_Service_for_macOS.html) then you need to enable additional `super` options for the best user experience.
+
+Also keep in mind, there are additional [alternate workflow options](https://github.com/Macjutsu/super-beta-wiki/wiki/Alternate-Workflows) that can further adjust the `super` workflow behavior.
 
 ## Install Now
 
@@ -10,14 +12,13 @@ __Command option example:__
 __Command option disable example:__  
 `--workflow-install-now-off`
 
+__Configuration profile example:__  
+`<key>WorkflowInstallNow</key>`  
+`<true/>`
+
 Because the `super` install now workflow may have several things to do (like download a macOS update or upgrade) before the system can be restarted, additional notifications are shown to keep the user apprised of the workflow progress.
 
-__The `super` workflow has no control over the amount of time the macOS update or upgrade takes__ but the notifications automatically update with more accurate estimates once certain milestones are reached. You can significantly reduce the user wait time by pre-downloading macOS updates or upgrades via the `--workflow-only-download` option.
-
-It is not possible to enable the install now workflow via configuration profile. This is because when you specify the `--workflow-install-now` option via command line or script parameters, after successfully completing the install now workflow, the `super` workflow returns to normal (ask the user to restart) operation for future runs.
-
-__Install Now Starting Notification__
-![Install Now Starting Notification](https://github.com/Macjutsu/super/blob/main/Images/InstallNowStartNotification.png)
+__`super` has no control over the amount of time the macOS update or upgrade takes__ but the notifications automatically update with more accurate estimates once certain milestones are reached. You can significantly reduce the user wait time by pre-downloading macOS updates or upgrades via the `--workflow-only-download` option.
 
 ## Only Download
 
@@ -33,7 +34,7 @@ __Configuration profile example:__
 `<key>WorkflowOnlyDownload</key>`  
 `<true/>`
 
-This `super` option is designed to work along with the `--workflow-install-now` option to significantly reduce the wait time for user-initiated macOS update or upgrade workflows. However, it's important to note that this workflow does not set the automatic zero day date.
+This `super` option is designed to work along with the `--workflow-install-now` option to significantly reduce the wait time for user-initiated macOS update or upgrade workflows. However, it's important to note that this option does not set the [workflow schedule zero day date](https://github.com/Macjutsu/super-beta-wiki/wiki/Schedule-Zero-Day).
 
 For computers managed by [Jamf Pro](https://www.jamf.com/products/jamf-pro/), this workflow also automatically collects inventory after the macOS update or upgrade has been successfully downloaded. This feature can be used along with [a `super` downloaded status Jamf Pro inventory Extension Attribute script](https://github.com/Macjutsu/super/blob/main/Super-Friends/super-Downloaded-macOS-Jamf-Pro-EA.sh) to enable further automation.
 
