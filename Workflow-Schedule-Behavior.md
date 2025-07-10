@@ -6,7 +6,7 @@ The default `super` behavior automatically sets the workflow zero date to the da
 
 ## Schedule Workflow Active
 
-Only allow the `super` to run at specific weekdays and times.
+Only allow the `super` to be active at specific weekdays and times.
 
 __Command option example:__  
 `--schedule-workflow-active=TUE:13:00-17:00,WED:13:00-17:00,THU:13:00-17:00`
@@ -20,7 +20,7 @@ __Configuration Profile Example:__
 
 Each schedule workflow active time frame must be specified using the following format `DAY:hh:mm-hh:mm` where weekdays are defined as `MON|TUE|WED|THU|FRI|SAT|SUN` and times are in 24-hour format. Multiple time frames are separated by a comma with no spaces.
 
-For example, if you want `super` to only run on the afternoons during the middle of the work week then you would specify `--schedule-workflow-active=TUE:13:00-17:00,WED:13:00-17:00,THU:13:00-17:00`.
+For example, if you want `super` to only be active on the afternoons during the middle of the work week then you would specify `--schedule-workflow-active=TUE:13:00-17:00,WED:13:00-17:00,THU:13:00-17:00`. Also, you can specify multiple time frames for any weekday. For example, if you want `super` to only be active during non-business hours on Monday, then for that weekday you would specify multiple time frames around your normal work hours like so, `MON:00:00-09:00,MON:17:00-23:59`.
 
 Enabling this option directly affects other `super` features and options including deferral, scheduled installation, and deadline behaviors. In most cases `super` can automatically adjust workflow timings to fit within the scheduled active time frames. These automatic adjustments always show as warnings in the super.log.
 

@@ -2,6 +2,8 @@ If there is no actively logged in user (the system is at the login window) then 
 
 Regardless of the user being logged in or not, there are a variety of reasons why `super` may automatically defer the update workflow until a later time. For example, if `super` detects an error then it automatically defers until later. More commonly though, an active user is choosing to defer an update restart until later.
 
+Also, because the deferral options do not specify a weekday or time of day, [the `--schedule-workflow-active` option](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior#schedule-workflow-active) can be used to ensure that deferred dialogs and notifications fall within your specified times.
+
 ## Default Deferral Timer
 
 The number of minutes to defer until the next update workflow attempt if a user choses not restart.
@@ -16,9 +18,9 @@ __Configuration profile example:__
 `<key>DeferralTimerDefault</key>`  
 `<string>120</string>`
 
-Using this option overrides the default deferral time which is set to 60 minutes (1 hour). Times less than 2 minutes or more than 10080 minutes (1 week) are rounded accordingly. Also, if any [days](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) deadline options are sooner than the default deferral timer then it's reduced to match the closest deadline.
+Using this option overrides the default deferral time which is set to 60 minutes (1 hour). Times less than 2 minutes or more than 10080 minutes (1 week) are rounded accordingly. Also, if any [days](https://github.com/Macjutsu/super/wiki/Days-Deadlines) or [date](https://github.com/Macjutsu/super/wiki/Date-Deadlines) deadline options are sooner than the default deferral timer then it's reduced to match the closest deadline.
 
-Setting this option also affects the focus deferral timer when any focus deadlines are enabled but you have not specified the `--deferral-timer-focus` option. Further, setting this option also affects the error deferral time unless you specify the `--deferral-timer-error` option. Finally, this deferral timer is automatically selected if you also specify [a dialog timeout option](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts).
+Setting this option also affects the focus deferral timer when any focus deadlines are enabled but you have not specified the `--deferral-timer-focus` option. Further, setting this option also affects the error deferral time unless you specify the `--deferral-timer-error` option. Finally, this deferral timer is automatically selected if you also specify [a dialog timeout option](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts).
 
 ## Menu Deferral Timer
 
@@ -34,9 +36,13 @@ __Configuration profile example:__
 `<key>DeferralTimerMenu</key>`  
 `<string>5,30,60,120</string>`
 
-The time selections are specified with one or more number of minutes that are comma separated with no spaces. Times less than 2 minutes or more than 10080 minutes (1 week) are rounded accordingly. Also, if any [days](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) deadline options are sooner than any menu deferral timer item then it's reduced to match the closest deadline.
+The time selections are specified with one or more number of minutes that are comma separated with no spaces. Times less than 2 minutes or more than 10080 minutes (1 week) are rounded accordingly. Also, if any [days](https://github.com/Macjutsu/super/wiki/Days-Deadlines) or [date](https://github.com/Macjutsu/super/wiki/Date-Deadlines) deadline options are sooner than any menu deferral timer item then it's reduced to match the closest deadline.
 
-The first number in the list is the default selection for the menu, thus it's automatically selected if the user doesn't choose another time from the menu or you also specify [a dialog timeout option](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts).
+The first number in the list is the default selection for the menu, thus it's automatically selected if the user doesn't choose another time from the menu or you also specify [a dialog timeout option](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts).
+
+__The deferral menu in an update dialog__
+
+![The deferral menu in an update dialog](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Deferral-Menu-Update-Dialog.png)
 
 ## Focus Deferral Timer
 
@@ -52,7 +58,7 @@ __Configuration profile example:__
 `<key>DeferralTimerFocus</key>`  
 `<string>120</string>`
 
-With this option you must also specify at least one of the deadline focus options; `--deadline-count-focus`, `--deadline-days-focus`, or `--deadline-date-focus`. Times less than 2 minutes or more than 10080 minutes (1 week) are rounded accordingly. Also, if any [days](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) deadline options are sooner than the focus deferral timer then it's reduced to match the closest deadline.
+With this option you must also specify at least one of the deadline focus options; `--deadline-count-focus`, `--deadline-days-focus`, or `--deadline-date-focus`. Times less than 2 minutes or more than 10080 minutes (1 week) are rounded accordingly. Also, if any [days](https://github.com/Macjutsu/super/wiki/Days-Deadlines) or [date](https://github.com/Macjutsu/super/wiki/Date-Deadlines) deadline options are sooner than the focus deferral timer then it's reduced to match the closest deadline.
 
 ## Error Deferral Timer
 
@@ -95,4 +101,4 @@ Reset all locally set deferral timer options to their default setting.
 __Command option example:__  
 `--deferral-timer-reset-all`
 
-This option can not be set via a MDM configuration profile. However, any other deferral options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.
+This option can not be set via a MDM configuration profile. However, any other deferral options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.

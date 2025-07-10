@@ -16,11 +16,11 @@ __Configuration profile example:__
 `<key>DeadlineCountFocus</key>`  
 `<string>5</string>`
 
-The `--deadline-count-focus` deadline count must be met before the `--deadline-count-soft` or `--deadline-count-hard` deadline counters are started. Also, other maximum [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that have passed can override the focus count deadline.
+The `--deadline-count-focus` deadline count must be met before the `--deadline-count-soft` or `--deadline-count-hard` deadline counters are started. Also, other maximum [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines) that have passed can override the focus count deadline.
 
-You should also consider setting [the `--deferral-timer-focus` option](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior), otherwise the focus deferral timer is based on [the default deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior).
+You should also consider setting [the `--deferral-timer-focus` option](https://github.com/Macjutsu/super/wiki/Deferral-Behavior), otherwise the focus deferral timer is based on [the default deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior).
 
-When using [test mode](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation), you can simulate being past the maximum focus count deadline by specifying a value of "0":  
+When using [test mode](https://github.com/Macjutsu/super/wiki/Testing-And-Validation), you can simulate being past the maximum focus count deadline by specifying a value of "0":  
 `--deadline-count-focus=0`
 
 ## Soft Count Deadline
@@ -37,10 +37,18 @@ __Configuration profile example:__
 `<key>DeadlineCountSoft</key>`  
 `<string>5</string>`
 
-If you also use the `--deadline-count-focus` option then it's deadline count must be met before the `--deadline-count-soft` deadline counter is started. Also, the `--deadline-count-soft` option can not be used along with the `--deadline-count-hard` option as logically there can only be one behavior after the maximum number of user deferrals has been met. Finally, other maximum [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that have passed can override the soft count deadline.
+If you also use the `--deadline-count-focus` option then it's deadline count must be met before the `--deadline-count-soft` deadline counter is started. Also, the `--deadline-count-soft` option can not be used along with the `--deadline-count-hard` option as logically there can only be one behavior after the maximum number of user deferrals has been met. Finally, other maximum [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines) that have passed can override the soft count deadline.
 
-When using [test mode](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation), you can simulate being past the maximum soft count deadline by specifying a value of "0":  
+When using [test mode](https://github.com/Macjutsu/super/wiki/Testing-And-Validation), you can simulate being past the maximum soft count deadline by specifying a value of "0":  
 `--deadline-count-soft=0`
+
+__The count deadline update dialog__
+
+![The count deadline update dialog](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Count-Deadline-Update-Dialog.png)
+
+__The soft count deadline dialog__
+
+![The soft count deadline dialog](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Count-Deadline-Soft-Dialog.png)
 
 ## Hard Count Deadline
 
@@ -56,14 +64,26 @@ __Configuration profile example:__
 `<key>DeadlineCountHard</key>`  
 `<string>5</string>`
 
-If you also use the `--deadline-count-focus` option then it's deadline count must be met before the `--deadline-count-hard` deadline counter is started. Also, the `--deadline-count-hard` option can not be used along with the `--deadline-count-soft` option as logically there can only be one behavior after the maximum number of user deferrals has been met. Finally, other maximum [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that have passed can override the hard count deadline.
+If you also use the `--deadline-count-focus` option then it's deadline count must be met before the `--deadline-count-hard` deadline counter is started. Also, the `--deadline-count-hard` option can not be used along with the `--deadline-count-soft` option as logically there can only be one behavior after the maximum number of user deferrals has been met. Finally, other maximum [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines) that have passed can override the hard count deadline.
 
-When using [test mode](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-And-Validation), you can simulate being past the maximum hard count deadline by specifying a value of "0":  
+When using [test mode](https://github.com/Macjutsu/super/wiki/Testing-And-Validation), you can simulate being past the maximum hard count deadline by specifying a value of "0":  
 `--deadline-count-hard=0`
+
+__The count deadline update dialog__
+
+![The count deadline update dialog](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Count-Deadline-Update-Dialog.png)
+
+__The hard count deadline restart notification__
+
+![The hard count deadline restart notification](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Count-Deadline-Hard-Notifiction.png)
 
 ## Apple Silicon User Authentication
 
-On Mac computers with Apple silicon, [if user authentication credentials are needed](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials), then the user is prompted for their local password even if a soft or hard count deadline has passed.
+For computers with Apple silicon, [saved local authentication](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials) or [saved MDM authentication](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials) is required to enforce deadline workflows that target macOS updates or upgrades. Therefore, if you do not specify a saved authentication option, and the workflow target is a macOS updates or upgrade, then the user is prompted for their local password even if a soft or hard date deadline has passed.
+
+__The count deadline authentication dialog__
+
+![The count deadline authentication dialog](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Count-Deadline-Authentication-Dialog.png)
 
 ## Restart All Deadline Counters
 
@@ -79,4 +99,4 @@ Delete all locally set count deadlines, thus returning to the default behavior o
 __Command option example:__  
 `--deadline-count-delete-all`
 
-This option can not be set via a MDM configuration profile. However, any other deadline options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.
+This option can not be set via a MDM configuration profile. However, any other deadline options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-Settings#mdm-configuration-profile) remain in effect.

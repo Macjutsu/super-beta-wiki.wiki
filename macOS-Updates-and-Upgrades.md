@@ -1,6 +1,6 @@
-The default `super` workflow only attempts to install [macOS minor __upDATES__](https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a) if they are available. Further, `super` respects [macOS update enforced deferrals via a MDM configuration profile](https://support.apple.com/guide/deployment/test-and-defer-software-updates-depd30715cbb). In other words, `super` does not install (but it does report to the super.log) macOS updates that have been deferred via a MDM configuration profile until that deferral expires.
+The default `super` workflow only attempts to install [macOS minor __upDATES__](https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a) if they are available. Further, `super` respects software update restriction deferrals via a MDM configuration profile. In other words, `super` does not install (but it does report to the super.log) macOS software updates that have been deferred via a MDM restrictions configuration profile.
 
-By configuring additional options `super` can also install [macOS major __upGRADES__](https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a) and [macOS Rapid Security Response (RSR) updates](https://support.apple.com/en-us/HT201224). Also keep in mind, there are additional [alternate workflow options](https://github.com/Macjutsu/super-beta-wiki/wiki/Alternate-Workflows) that can further adjust the `super` workflow behavior.
+By configuring additional options `super` can also install [macOS major __upGRADES__](https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a) and [macOS Rapid Security Response (RSR) updates](https://support.apple.com/en-us/HT201224). Also keep in mind, there are additional [alternate workflow options](https://github.com/Macjutsu/super/wiki/Alternate-Workflows) that can further adjust the `super` workflow behavior.
 
 ## Install macOS Major Upgrades
 
@@ -19,6 +19,14 @@ __Configuration profile example:__
 With this option enabled `super` leverages built-in commands and the `mist-cli` command to find compatible macOS major upgrade versions. If a newer macOS major upgrade is available then `super` attempts to download and install the upgrade. The default `super` workflow always targets the newest compatible macOS major upgrade version.
 
 Even if there is no macOS major upgrade available, and you leave this option enabled, `super` continues to install any available macOS minor updates. In other words, if you enable the `--install-macos-major-upgrades` option then `super` attempts all macOS minor updates and major upgrades throughout time.
+
+__The macOS update/upgrade dialog__
+
+![The macOS update/upgrade dialog](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/macOS-Update-Upgrade-Dialog.png)
+
+__The macOS update/upgrade restart notification__
+
+![The macOS update/upgrade restart notification](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/macOS-Update-Upgrade-Restart-Notifiction.png)
 
 ## Target macOS Major Upgrade Version
 

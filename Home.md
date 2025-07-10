@@ -1,4 +1,4 @@
-# S.U.P.E.R.M.A.N. v5.0.0-rc1
+# S.U.P.E.R.M.A.N. v5.0.0
 
 ### Software Update Policy Enforcement (with) Recursive Messaging And Notification
 
@@ -15,7 +15,7 @@ S.U.P.E.R.M.A.N. (or just `super`) is an open source script that provides admini
 * Fully automated (when properly configured no user authentication is needed) [macOS minor update or macOS major upgrade](https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a) workflows for both Intel and Apple silicon Mac computers.
 * Customizable user interface dialogs and notifications using [IBM Notifier 3.x](https://github.com/IBM/mac-ibm-notifications).
 * Minimizes user downtime by automatically downloading and preparing macOS updates or upgrades before interrupting the user to restart.
-* Full support for the latest macOS update workflows including [faster "over-the-air" macOS major upgrades](https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a) and [macOS Rapid Security Release (RSR) updates](https://support.apple.com/guide/deployment/manage-rapid-security-responses-dep93ff7ea78).
+* Full support for the latest macOS update workflows including [faster "over-the-air" macOS major upgrades](https://support.apple.com/guide/deployment/software-update-process-dep02c211f3e) and [macOS Rapid Security Release (RSR) updates](https://support.apple.com/guide/deployment/manage-rapid-security-responses-dep93ff7ea78).
 * Minimizes user downtime by automatically installing non-system Apple software updates (Safari, Xcode, etc.) immediately after a macOS update or upgrade.
 * Automatic deferral options for user Focus, Do Not Disturb, and screen sleep assertions (presentations, meetings, etc).
 * A variety of workflow enforcement options including maximum deferral counts, maximum deferral days, and date deadlines.
@@ -30,16 +30,16 @@ S.U.P.E.R.M.A.N. (or just `super`) is an open source script that provides admini
 * Robust failover mechanisms for handling workflow failures.
 * For computers managed by [Jamf Pro](https://www.jamf.com/products/jamf-pro/):
   * Automatic inventory and policy check-in as soon as possible after a macOS update or upgrade completes.
-  * A variety of optional [Extension Attribute scripts](https://github.com/Macjutsu/super/blob/5.0.0-rc1/Super-Friends/) that can collect `super`'s operating status.
+  * A variety of optional [Extension Attribute scripts](https://github.com/Macjutsu/super/blob/main/Super-Friends/) that can collect `super`'s operating status.
   * Option to run Jamf Pro policies prior to installing a macOS update or upgrade.
   * Option to run Jamf Pro policies without Apple software updates and still take advantage of custom dialogs, notifications, schedules, deferrals, and deadlines.
 
 ## Screenshots
 
-__A `super` macOS update dialog with multiple options__
+__The `super` macOS update dialog with multiple customizations__
 
-![The `super` macOS update dialog](https://github.com/Macjutsu/super/blob/5.0.0-rc1/Example-Screenshots/Example-macOS-Update-Dialog.png)
+![The `super` macOS update dialog with multiple customizations](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Example-macOS-Update-Dialog.png)
 
-__A `super` macOS update restart notification__
+__The `super` macOS update restart notification__
 
-![The `super` macOS update restart notification](https://github.com/Macjutsu/super/blob/5.0.0-rc1/Example-Screenshots/Example-macOS-Restart-Notification.png)
+![The `super` macOS update restart notification](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Example-macOS-Restart-Notification.png)

@@ -18,6 +18,14 @@ __DO NOT USE this option if you want to perform macOS updates or upgrades. This 
 
 This option can also be used along with the `--install-jamf-policy-triggers` and `--workflow-disable-update-check` options to specify a workflow that will only install Jamf Pro Policies and then forcibly restart the computer.
 
+__The restart without updates dialog__
+
+![The restart without updates dialog](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Restart-Without-Updates-Dialog.png)
+
+__The restart without updates notification__
+
+![The restart without updates notification](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Restart-Without-Updates-Notifiction.png)
+
 ## Disable Software Update Check
 
 Disable the `super` workflow from checking for, downloading, or installing any Apple software updates or upgrades, even if they are available.

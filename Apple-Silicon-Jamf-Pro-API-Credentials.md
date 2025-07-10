@@ -2,7 +2,7 @@ __Even with root privileges 'super' can not enforce software updates on Mac comp
 
 For Mac computers with Apple silicon on macOS 11.5 or later, `super` supports a MDM push software update enforcement workflow via [Jamf Pro API](https://developer.jamf.com/jamf-pro/docs/jamf-pro-api-overview) credentials. On older systems the Jamf Pro API credentials are still validated and saved but the MDM push software update workflow is not attempted until the system is at least macOS 11.5.
 
-Alternately, for Mac computers with Apple silicon, `super` also supports more reliable and performant workflows that update via [local update credentials](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials).
+Alternately, for Mac computers with Apple silicon, `super` also supports more reliable and performant workflows that update via [local update credentials](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials).
 
 __Only one Apple silicon authentication method is allowed at a time. If you specify multiple authentication methods then only one will be saved via the priority order as follows; local end user's password, then an existing local account, then the local `super` service account, Jamf Pro API client/secret credentials, and finally Jamf Pro API username/password credentials.__
 
@@ -32,7 +32,7 @@ __Command option example:__
 `--auth-jamf-account='superapi'`  
 `--auth-jamf-password='ThisIs@Test'`
 
-When deploying `super` using the command line, if either the account name or password contains any special characters or spaces then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Jamf-Pro-Deployment#jamf-pro-policy) do not use single quotes.
+When deploying `super` using the command line, if either the account name or password contains any special characters or spaces then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment#jamf-pro-policy) do not use single quotes.
 
 __Jamf Pro Policy Script Parameters example:__  
 `--auth-jamf-account=superapi`  
@@ -42,13 +42,13 @@ __Jamf Pro Policy Script Parameters example:__
 
 In addition to specifying a Jamf Pro API authentication option, you must also set appropriate Jamf Pro privileges to allow the saved credentials to start the MDM managed update workflow.
 
-Starting with Jamf Pro 10.48, you have the option to enable [the new "beta" managed macOS update feature](https://learn.jamf.com/bundle/jamf-pro-documentation-current/page/Updating_macOS_Groups_Using_Beta_Managed_Software_Updates.html). In addition to providing a new Jamf Pro interface for managed macOS updates, this feature also introduced a new Jamf Pro API endpoint. Although `super` can automatically detect if you have this new feature enabled in Jamf Pro, it requires dramatically different API permissions than the legacy API endpoint.
+Starting with Jamf Pro 10.48, you have the option to enable [the new managed software updates feature](https://learn.jamf.com/en-US/bundle/jamf-pro-documentation-current/page/Updating_macOS_Groups_Using_Beta_Managed_Software_Updates.html). In addition to providing a new Jamf Pro interface for managed macOS updates, this feature also introduced a new Jamf Pro API endpoint. Although `super` can automatically detect if you have this new feature enabled in Jamf Pro, it requires dramatically different API permissions than the legacy API endpoint.
 
-### Jamf Pro 10.48+ "Beta" macOS Managed Updates Privileges
+### Jamf Pro 10.48+ New Managed Software Updates Privileges
 
 As covered previously on this page, Jamf Pro supports two different API authentication mechanisms, as such the names of the required privileges are slightly different between the two mechanisms.
 
-__New "beta" managed update privileges when authenticating via API roles and clients:__
+__New managed software updates privileges when authenticating via API roles and clients:__
 
 * Read Computers
 * Create Managed Software Updates
@@ -57,7 +57,9 @@ __New "beta" managed update privileges when authenticating via API roles and cli
 * Send Computer Remote Command to Download and Install OS X Update
 * Send Mobile Device Remote Command to Download and Install iOS Update
 
-__New "beta" managed update privileges when authenticating via account and password:__
+![New managed software updates privileges](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Jamf-Pro-New-Privileges.png)
+
+__New managed software updates privileges when authenticating via account and password:__
 
 * Jamf Pro Server Objects > Computers > Read
 * Jamf Pro Server Objects > Managed Software Updates > Create & Read
@@ -65,11 +67,11 @@ __New "beta" managed update privileges when authenticating via account and passw
 * Jamf Pro Server Actions > Send Computer Remote Command to Download and Install macOS Update
 * Jamf Pro Server Actions > Send Mobile Device Remote Command to Download and Install iOS Update
 
-### Jamf Pro Legacy macOS Managed Updates Privileges
+### Jamf Pro Legacy Managed Software Updates Privileges
 
 As covered previously on this page, Jamf Pro supports two different API authentication mechanisms, as such the names of the required privileges are slightly different between the two mechanisms.
 
-__Legacy managed update privileges when authenticating via API roles and clients:__
+__Legacy managed software updates privileges when authenticating via API roles and clients:__
 
 * Create Computers
 * Create Managed Software Updates
@@ -77,7 +79,9 @@ __Legacy managed update privileges when authenticating via API roles and clients
 * Update Managed Software Updates
 * Send Computer Remote Command to Download and Install OS X Update
 
-__Legacy managed update privileges when authenticating via account and password:__
+![Legacy managed software updates privileges](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Jamf-Pro-Legacy-Privileges.png)
+
+__Legacy managed software updates privileges when authenticating via account and password:__
 
 * Jamf Pro Server Objects > Computers > Create
 * __Jamf Pro 10.47+: Jamf Pro Server Objects > Managed Software Updates > Create, Read, Update__
@@ -93,7 +97,7 @@ __Configuration profile example:__
 `<key>AuthJamfComputerID</key>`  
 `<string>$JSSID</string>`
 
-Detailed documentation regarding the deployment of `super` settings via Jamf Pro can be [found here](https://github.com/Macjutsu/super-beta-wiki/wiki/Jamf-Pro-Deployment).
+Detailed documentation regarding the deployment of `super` settings via Jamf Pro can be [found here](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment).
 
 ## Custom Jamf Pro API URL
 
@@ -113,7 +117,7 @@ The default behavior for `super` is to automatically discover the Jamf Pro manag
 
 ## User Authentication MDM Failover
 
-The unfortunate truth is that the MDM update workflow is too complicated to be reliable. If the MDM workflow fails, the default behavior of `super` is to automatically try again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior#error-deferral-timer).
+The unfortunate truth is that the MDM update workflow is too complicated to be reliable. If the MDM workflow fails, the default behavior of `super` is to automatically try again later based on the [error deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior#error-deferral-timer).
 
 Alternately, the user authentication MDM failover option allows the currently logged in user to provide local authentication so the update workflow can continue even if the MDM workflow fails. This option accepts one or more MDM failover types that are comma separated with no spaces.
 
@@ -126,6 +130,10 @@ __Command option disable example:__
 __Configuration profile example:__  
 `<key>AuthMDMFailoverToUser</key>`  
 `<string>NOSERVICE,INSTALLNOW,BOOTSTRAP</string>`
+
+__The user authentication dialog__
+
+![The user authentication dialog](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/User-Authentication-Dialog.png)
 
 You can use any combination of the following user authentication MDM failover types:
 
