@@ -1,5 +1,21 @@
 These options offer alternate workflow behaviors that can be especially helpfull when using `super` to deploy non-system updates or temporary `super` workflows.
 
+## Require an Active User
+
+Only allow the `super` workflow to continue if there is a logged in user.
+
+__Command option example:__  
+`--workflow-require-active-user`
+
+__Command option disable example:__  
+`--workflow-require-active-user-off`
+
+__Configuration profile example:__  
+`<key>WorkflowRequireActiveUser</key>`  
+`<true/>`
+
+With this option enabled, if there is no active user when the super workflow runs, then an automatic error deferral will restart the workflow for later.
+
 ## Restart Without Updates
 
 Make `super` perform a system restart even if there are no restart-required macOS updates or upgrades.
@@ -72,6 +88,9 @@ Reset all local `super` settings after the current workflow successfully complet
 
 __Command option example:__  
 `--workflow-reset-super-after-completion`
+
+__Command option disable example:__  
+`--workflow-reset-super-after-completion-off`
 
 This option can only be enabled or deployed via command line. It's useful for specifying an alternate temporary `super` workflow that's only active until succesfull completion. For example, combining this option with the `--install-macos-major-upgrades` option allows `super` to perform a macOS major upgrade and then return to the default behavior of only targeting macOS minor updates.
 

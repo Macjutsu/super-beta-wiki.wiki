@@ -24,6 +24,38 @@ For example, if you want `super` to only be active on the afternoons during the 
 
 Enabling this option directly affects other `super` features and options including deferral, scheduled installation, and deadline behaviors. In most cases `super` can automatically adjust workflow timings to fit within the scheduled active time frames. These automatic adjustments always show as warnings in the super.log.
 
+## Schedule Deferred Start File
+
+Automatically defers the workflow until the specified file is not found.
+
+__Command option example:__  
+`--schedule-deferred-start-file=/local/path`
+
+__Command option disable example:__  
+`--schedule-deferred-start-file=X`
+
+__Configuration Profile Example:__  
+`<key>ScheduleDeferredStartFile</key>`  
+`<string>/local/path</string>`
+
+This option allows for super to be safely installed during extended macOS onboarding workflows (like Jamf Setup Manager, Setup-Your-Mac, SplashBuddy, etc.), as it will automatically defer based on [the `--deferral-timer-default` option](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior#deferral-timer-default) or the default of 60 minutes.
+
+## Schedule Deferred Start Days
+
+Automatically defers the workflow until the specified number of days has passed since the zero date
+
+__Command option example:__  
+`--schedule-deferred-start-days=number`
+
+__Command option disable example:__  
+`--schedule-deferred-start-days=X`
+
+__Configuration Profile Example:__  
+`<key>ScheduleDeferredStartDays</key>`  
+`<string>/local/path</string>`
+
+Simliar to the native macOS update/upgrade deferral mechanism, this option prevents `super` from interrupting the user (or if there is no user, from automatically installing) until after the deferred start number of days has passed.
+
 ## Schedule Zero Date macOS Release
 
 Set the workflow zero date to the release day of the target macOS update or upgrade. 

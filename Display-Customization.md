@@ -154,13 +154,16 @@ There are multiple display accessory content path options available if you want 
 - Display accessory content when the workflow target is a macOS __upgrades__:  
 `--display-accessory-macos-major-upgrade-file=/local/path or URL`
 
-- Display accessory content when the workflow target is a non-system Apple software updates __upgrades__:  
+- Display accessory content when the workflow target is a non-system Apple software updates:  
 `--display-accessory-non-system-updates-file=/local/path or URL`
 
-- Display accessory content when the workflow target is a Jamf Pro Policy Triggers __upgrades__:  
+- Display accessory content when the workflow target is a Safari update:  
+`--display-accessory-safari-update-file=/local/path or URL`
+
+- Display accessory content when the workflow target is a Jamf Pro Policy Triggers:  
 `--display-accessory-jamf-policy-triggers-file=/local/path or URL`
 
-- Display accessory content when the workflow target is to forcibly restarting the computer without updates __upgrades__:  
+- Display accessory content when the workflow target is to forcibly restarting the computer without updates:  
 `--display-accessory-restart-without-updates-file=/local/path or URL`
 
 If a local path or web URL can not be found then the display accessory is not shown. Also, when deploying `super` using the command line, if the local path contains any special characters or spaces then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment#jamf-pro-policy) do not use single quotes.

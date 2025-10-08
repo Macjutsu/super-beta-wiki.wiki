@@ -4,6 +4,14 @@ Regardless of the user being logged in or not, there are a variety of reasons wh
 
 Also, because the deferral options do not specify a weekday or time of day, [the `--schedule-workflow-active` option](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior#schedule-workflow-active) can be used to ensure that deferred dialogs and notifications fall within your specified times.
 
+## Automatic macOS Setup Assistant Deferral
+
+If `super` is installed during new system provisioning then it automatically defers until later.
+
+Specifically, `super` looks for the macOS Setup Assistant "done file". If that file is not present on the system then the `super` workflow is automatically defer based on [the `--deferral-timer-default` option](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior#deferral-timer-default) or the default of 60 minutes.
+
+In other words, it's safe to install super during macOS onboarding (including [Automatic Device Enrollment](https://support.apple.com/guide/security/automated-device-enrollment-secc2cd563ef/web) workflows) so that it's ready for use on new systems as soon as possible.
+
 ## Default Deferral Timer
 
 The number of minutes to defer until the next update workflow attempt if a user choses not restart.

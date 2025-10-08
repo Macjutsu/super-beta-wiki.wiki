@@ -8,7 +8,7 @@
 
 ## Installation Options
 
-[macOS Updates and Upgrades](https://github.com/Macjutsu/super/wiki/macOS-Updates-and-Upgrades)
+[Install macOS Updates and Upgrades](https://github.com/Macjutsu/super/wiki/Install-macOS-Updates-and-Upgrades)
 
 [Install Non-System Items](https://github.com/Macjutsu/super/wiki/Install-Non-System-Items)
 
@@ -61,6 +61,8 @@
 ## Deployment
 
 [Configure Settings](https://github.com/Macjutsu/super/wiki/Configure-Settings)
+
+[Advanced Alternate Configuration](https://github.com/Macjutsu/super/wiki/Advanced-Alternate-Configuration)
 
 [Apple Software Update Settings](https://github.com/Macjutsu/super/wiki/Apple-Software-Update-Settings)
 

@@ -28,6 +28,40 @@ __The non-system Apple software updates notification__
 
 ![The non-system Apple software updates notification](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/Non-System-Updates-Notification.png)
 
+## Install Safari Update Without Restarting
+
+If there is no pending restart-required macOS update or upgrade, have `super` attempt to install Safari updates (but not other non-system Apple updates) as soon as they become available.
+
+__Command option example:__  
+`--install-safari-update-without-restarting`
+
+__Command option disable example:__  
+`--install-safari-update-without-restarting-off`
+
+__Configuration profile example:__  
+`<key>InstallSafariUpdateWithoutRestarting</key>`  
+`<true/>`
+
+Due to limitations in the macOS `softwareupdate` command, attempting to simultaneously install non-system Apple software updates (like Safari or Xcode Command Line Tools) at the same time as a macOS update or upgrade is unreliable. As such, the default `super` workflow prioritizes macOS updates and upgrades by installing them first. Then immediately after restarting from a macOS update or upgrade, the `super` restart validation workflow installs any available non-system Apple software updates.
+
+Enabling the `--install-safari-update-without-restarting` option allows `super` to install any Safari updates that become available between macOS releases. If Safari is not actively running then Safari updates are immediately downloaded and installed. However, if Safari is active, then an update dialog is presented to the user. The Safari update dialog is similar to the the standard macOS update or upgrade dialog except that the user is prompted to simply "Install" rather than "Restart".
+
+## Install Prioritize Non-Restart Updates
+
+This option works with either the `--install-safari-update-without-restarting` or the `--install-non-system-updates-without-restarting` option to prioritize non-system updates before any other potential workflows.
+
+__Command option example:__  
+`--install-prioritize-non-restart-updates`
+
+__Command option disable example:__  
+`--install-prioritize-non-restart-updates-off`
+
+__Configuration profile example:__  
+`<key>InstallPrioritizeNonRestartUpdates</key>`  
+`<true/>`
+
+With this option enabled, even if a macOS update or upgrade is possible, this option forces the `super` workflow to target non-system updates for installation first. After the appropriate non-system items are installed, then the next time (based on the relaunch deferral timer) the `super` workflow runs, it reverts to the default targeting behavior (likely a pending macOS update/upgrade).
+
 ## Run/Install Jamf Pro Policies
 
 Have `super` run one or more [Jamf Pro Policy Triggers](https://learn.jamf.com/bundle/jamf-pro-documentation-current/page/Policy_Management.html) that are comma separated with no spaces.
