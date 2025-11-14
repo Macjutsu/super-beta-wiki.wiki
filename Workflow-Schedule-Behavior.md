@@ -45,14 +45,14 @@ This option allows for super to be safely installed during extended macOS onboar
 Automatically defers the workflow until the specified number of days has passed since the zero date
 
 __Command option example:__  
-`--schedule-deferred-start-days=number`
+`--schedule-deferred-start-days=14`
 
 __Command option disable example:__  
 `--schedule-deferred-start-days=X`
 
 __Configuration Profile Example:__  
 `<key>ScheduleDeferredStartDays</key>`  
-`<string>/local/path</string>`
+`<string>14</string>`
 
 Simliar to the native macOS update/upgrade deferral mechanism, this option prevents `super` from interrupting the user (or if there is no user, from automatically installing) until after the deferred start number of days has passed.
 
