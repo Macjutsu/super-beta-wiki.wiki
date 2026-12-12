@@ -23,7 +23,7 @@ __Getting started with `super` in test mode__
 
 * You can list all possible `super` options by using the `super --usage` option. You can also open your default browser to this `super` wiki by using the `super --help` option.
 
-* The default `super` (and test mode) workflow only attempts macOS minor updates. Check out [the full test mode documentation](https://github.com/Macjutsu/super/wiki/Testing-and-Validation) to try other workflows.
+* The default `super` (and test mode) workflow only attempts macOS minor updates. Check out [the full test mode documentation](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-and-Validation) to try other workflows.
 
 * If you want to disable `super` without uninstalling it, use `sudo super --reset-super --workflow-disable-update-check --workflow-disable-relaunch` in the Terminal.
 

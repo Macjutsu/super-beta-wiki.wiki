@@ -1,6 +1,6 @@
 The interactive dialogs (that appear in the middle of the screen and are expecting a response from the user) and notifications (that normally appear in the top right and dismiss automatically) displayed by `super` may be ignored by the user, thus preventing the workflow from continuing. To help cope with users who ignore `super` messaging, you can adjust several options that affect the behavior of these dialogs and notifications.
 
-Detailed documentation regarding customizing other display interface options (like using a custom display icon) can befound here(https://github.com/Macjutsu/super/wiki/Display-Customization), and customizing the display language can befound here(https://github.com/Macjutsu/super/wiki/Display-Language).
+Detailed documentation regarding customizing other display interface options (like using a custom display icon) can befound here(https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Customization), and customizing the display language can befound here(https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Language).
 
 ## Display Option Types
 

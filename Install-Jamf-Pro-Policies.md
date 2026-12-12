@@ -1,6 +1,6 @@
 In addition to installing [macOS updates and upgrades](https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a), `super` can be configured to run Jamf Pro Policies as either part of a macOS update workflow or as a standalone workflow.
 
-Also keep in mind, there are additional [alternate workflow options](https://github.com/Macjutsu/super/wiki/Alternate-Workflows) that can further adjust the `super` workflow behavior.
+Also keep in mind, there are additional [alternate workflow options](https://github.com/Macjutsu/super-beta-wiki/wiki/Alternate-Workflows) that can further adjust the `super` workflow behavior.
 
 ## Run/Install Jamf Pro Policies
 
@@ -20,7 +20,7 @@ With this option enabled, the `super` workflow runs the Jamf Pro Policy Triggers
 
 Alternately, this option can be used along with the `--install-jamf-policy-triggers-without-restarting` option so even when there are no macOS updates available, you can still take advantage of dialogs, notifications, schedules, deferrals, and deadlines provided by `super`.
 
-When deploying `super` using the command line, if any Policy Trigger names contain any special characters or spaces, then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment#jamf-pro-policy), do not use single quotes.
+When deploying `super` using the command line, if any Policy Trigger names contain any special characters or spaces, then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Jamf-Pro-Deployment#jamf-pro-policy), do not use single quotes.
 
 ## Run/Install Jamf Pro Policies Without Restarting
 

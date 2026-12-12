@@ -91,9 +91,9 @@ Delete locally saved configuration in the main `super` settings file and delete 
 __Command option examples:__  
 `--reset-super` or `-x` or `-X`
 
-Sometimes the main `super` settings file may contain previously configured options and workflow caches that are causing unexpected results, so resetting this can help resolve issues. This option cannot be set via a MDM configuration profile. However, any other options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect as long as the `super` workflow remains active.
+Sometimes the main `super` settings file may contain previously configured options and workflow caches that are causing unexpected results, so resetting this can help resolve issues. This option cannot be set via a MDM configuration profile. However, any other options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect as long as the `super` workflow remains active.
 
-__This option does not delete any [local credential options](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials), [Jamf Pro API credential options](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials), or [advanced alternate configurations](https://github.com/Macjutsu/super/wiki/Advanced-Alternate-Configurations).__ However, you can also use this option along with the `--auth-delete-all` option to also delete any saved [local credential options](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials) or [Jamf Pro API credential options](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials). Additionally, you can use the [--config-delete-all](https://github.com/Macjutsu/super/wiki/Advanced-Alternate-Configurations) option to disable and delete any advanced alternate configurations.
+__This option does not delete any [local credential options](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials), [Jamf Pro API credential options](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials), or [advanced alternate configurations](https://github.com/Macjutsu/super-beta-wiki/wiki/Advanced-Alternate-Configurations).__ However, you can also use this option along with the `--auth-delete-all` option to also delete any saved [local credential options](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials) or [Jamf Pro API credential options](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials). Additionally, you can use the [--config-delete-all](https://github.com/Macjutsu/super-beta-wiki/wiki/Advanced-Alternate-Configurations) option to disable and delete any advanced alternate configurations.
 
 ## Installation Troubleshooting
 
@@ -163,7 +163,7 @@ For advanced debugging and testing from the command line, you can force `super` 
 
 ### macos-installers-list.log
 
-Results of the last `mist-cli` command, which should show the list of all available macOS upgrade installers. This log is only generated if [macOS minor update or major upgrade workflow options](https://github.com/Macjutsu/super/wiki/Install-macOS-Updates-and-Upgrades) require targeting a full macOS installer.
+Results of the last `mist-cli` command, which should show the list of all available macOS upgrade installers. This log is only generated if [macOS minor update or major upgrade workflow options](https://github.com/Macjutsu/super-beta-wiki/wiki/Install-macOS-Updates-and-Upgrades) require targeting a full macOS installer.
 
 This log file does not maintain a history, as it only shows the most recent list of available full macOS installers.
 
@@ -171,7 +171,7 @@ For advanced debugging and testing from the command line, you can force `super` 
 
 ### sofa-macos-data-feed.json
 
-Results of the last download of the [Mac Admins SOFA macOS structured JSON feed](https://sofa.macadmins.io). This is used to determine macOS release dates when the [`--schedule-zero-date-release`](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior) option is enabled and the workflow target is macOS update or upgrade.
+Results of the last download of the [Mac Admins SOFA macOS structured JSON feed](https://sofa.macadmins.io). This is used to determine macOS release dates when the [`--schedule-zero-date-release`](https://github.com/Macjutsu/super-beta-wiki/wiki/Workflow-Schedule-Behavior) option is enabled and the workflow target is macOS update or upgrade.
 
 This log file does not maintain a history, as it only shows the most recent SOFA macOS structured JSON feed.
 
@@ -229,7 +229,7 @@ Interesting events in the mdmWorkflow.log include:
 
 ## Adjusting Workflow Timeouts
 
-In addition to the [display timeout options](https://github.com/Macjutsu/super/wiki/Display-Behavior) and the [testing and validation timeout options](https://github.com/Macjutsu/super/wiki/Testing-and-Validation), there are internal workflow error timeouts that can be manually adjusted in the `super` script itself.
+In addition to the [display timeout options](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Behavior) and the [testing and validation timeout options](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-and-Validation), there are internal workflow error timeouts that can be manually adjusted in the `super` script itself.
 
 The `super` workflow leverages a variety of timeouts in order to detect and handle workflow failures. For example, `super` "watches" the output of the `softwareupdate` command-line tool (via the msu-workflow.log) while it performs a macOS update task. If `softwareupdate` stops responding after a certain timeout, it's assumed that `softwareupdate` has hung or crashed and that the `super` workflow should try again later.
 

@@ -18,11 +18,11 @@ Each schedule workflow active time frame must be specified using the following f
 
 For example, if you want `super` to only be active on the afternoons during the middle of the work week, then you would specify `--schedule-workflow-active=TUE:13:00-17:00,WED:13:00-17:00,THU:13:00-17:00`. Also, you can specify multiple time frames for any weekday. For example, if you want `super` to only be active during non-business hours on Monday, then for that weekday, you would specify multiple time frames around your normal work hours like so, `MON:00:00-09:00,MON:17:00-23:59`.
 
-Enabling this option directly affects other `super` workflow timing features and options, including any other [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines), [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines), workflow schedule options, or [scheduled installations](https://github.com/Macjutsu/super/wiki/Scheduled-Install). In most cases, `super` can automatically adjust workflow timings to fit within the scheduled active time frames. These automatic adjustments always show as warnings in the super.log.
+Enabling this option directly affects other `super` workflow timing features and options, including any other [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines), [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines), workflow schedule options, or [scheduled installations](https://github.com/Macjutsu/super-beta-wiki/wiki/Scheduled-Install). In most cases, `super` can automatically adjust workflow timings to fit within the scheduled active time frames. These automatic adjustments always show as warnings in the super.log.
 
 ## Setup Assistant Deferral
 
-If `super` is installed during new system provisioning, then it automatically defers the start of any workflow until later. Specifically, `super` looks for the macOS Setup Assistant "done file". If that file is not present on the system, then the `super` workflow will automatically defer based on the [`--deferral-timer-default`](https://github.com/Macjutsu/super/wiki/Deferral-Behavior) option or the default of 60 minutes.
+If `super` is installed during new system provisioning, then it automatically defers the start of any workflow until later. Specifically, `super` looks for the macOS Setup Assistant "done file". If that file is not present on the system, then the `super` workflow will automatically defer based on the [`--deferral-timer-default`](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior) option or the default of 60 minutes.
 
 In other words, it's safe to install `super` during macOS onboarding (including [Automatic Device Enrollment](https://support.apple.com/guide/deployment/automated-device-enrollment-management-dep73069dd57) workflows) so that it's ready for use on new systems as soon as possible.
 
@@ -40,11 +40,11 @@ __Configuration Profile Example:__
 `<key>ScheduleDeferredStartFile</key>`  
 `<string>/local/path</string>`
 
-This option allows for `super` to be safely installed during extended macOS onboarding workflows (like [Jamf Setup Manager](https://github.com/jamf/setup-manager), [Setup-Your-Mac](https://github.com/setup-your-mac/Setup-Your-Mac), or [Octory](https://octory.io)). In this case, the `super` workflow will automatically defer based on the [`--deferral-timer-default`](https://github.com/Macjutsu/super/wiki/Deferral-Behavior) option or the default of 60 minutes.
+This option allows for `super` to be safely installed during extended macOS onboarding workflows (like [Jamf Setup Manager](https://github.com/jamf/setup-manager), [Setup-Your-Mac](https://github.com/setup-your-mac/Setup-Your-Mac), or [Octory](https://octory.io)). In this case, the `super` workflow will automatically defer based on the [`--deferral-timer-default`](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior) option or the default of 60 minutes.
 
 ## Workflow Zero Date
 
-All `super` workflows also have a zero date (and time) defined at the beginning of a `super` workflow. All day-based `super` options rely on the zero date as the "starting" time of the workflow. For example, if you have a [days deadline](https://github.com/Macjutsu/super/wiki/Days-Deadlines) option set for "2 days", the deadline would be active 2 days after zero day.
+All `super` workflows also have a zero date (and time) defined at the beginning of a `super` workflow. All day-based `super` options rely on the zero date as the "starting" time of the workflow. For example, if you have a [days deadline](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) option set for "2 days", the deadline would be active 2 days after zero day.
 
 The default `super` behavior automatically sets the workflow zero date to the date (and time) when the workflow target is initially selected or a new Apple software update/upgrade becomes available.
 

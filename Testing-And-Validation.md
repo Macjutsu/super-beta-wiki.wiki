@@ -14,7 +14,7 @@ __Configuration profile example:__
 `<key>TestMode</key>`  
 `<true/>`
 
-When `super` is in test mode, it does not check for software updates or upgrades. Notifications in test mode only remain open for 10 seconds before `super` moves on with the workflow. However, you can change this duration via the `--test-mode-timeout` option as documented later on this page. Also, note that test mode will temporarily override any [interactive dialog timeouts](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts).
+When `super` is in test mode, it does not check for software updates or upgrades. Notifications in test mode only remain open for 10 seconds before `super` moves on with the workflow. However, you can change this duration via the `--test-mode-timeout` option as documented later on this page. Also, note that test mode will temporarily override any [interactive dialog timeouts](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts).
 
 __Because the test mode workflow does not actually check for available updates or upgrades, all macOS version numbers displayed in test mode are based on the current macOS version of the system.__
 
@@ -64,7 +64,7 @@ __Configuration profile example:__
 `<key>TestModeTimeout</key>`  
 `<string>30</string>`
 
-Using this option overrides the default test mode timeout of 10 seconds. Timeouts less than 10 seconds or more than 120 seconds (2 minutes) are rounded accordingly. Also, note that this timeout will temporarily override any [interactive dialog timeouts](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts).
+Using this option overrides the default test mode timeout of 10 seconds. Timeouts less than 10 seconds or more than 120 seconds (2 minutes) are rounded accordingly. Also, note that this timeout will temporarily override any [interactive dialog timeouts](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts).
 
 ## Free Storage Space Validation
 
@@ -72,9 +72,9 @@ Prior to downloading and installing macOS updates or upgrades, `super` validates
 
 If there is not adequate free storage space, and a user is currently logged in, the workflow is paused while `super` displays an insufficient storage dialog encouraging the user to remove unnecessary items. This also opens the built-in macOS Storage Settings (or Storage Manager on older macOS systems) to assist the user in removing unnecessary items.
 
-As a default, the `super` workflow remains paused and the dialog remains open until there is enough free storage space to continue with the workflow. Alternately, you can also set an [interactive dialog timeout](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts), in which case a timer is also displayed in the dialog.
+As a default, the `super` workflow remains paused and the dialog remains open until there is enough free storage space to continue with the workflow. Alternately, you can also set an [interactive dialog timeout](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts), in which case a timer is also displayed in the dialog.
 
-If this workflow pauses, times out, or there is no currently logged-in user when `super` initially detects that there is insufficient free storage space, then the `super` workflow exits and automatically tries again later based on the [error deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior#error-deferral-timer).
+If this workflow pauses, times out, or there is no currently logged-in user when `super` initially detects that there is insufficient free storage space, then the `super` workflow exits and automatically tries again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior#error-deferral-timer).
 
 __The insufficient storage dialog__
 
@@ -110,9 +110,9 @@ You can set the free storage space testing overrides to any whole number (repres
 
 For portable Mac computers, `super` validates that the system is either connected to a power adapter or that the battery is sufficiently charged (20% for Apple silicon, 50% for Intel) before attempting to install macOS updates or upgrades. If the battery level is below this requirement, and a user is currently logged in, the workflow is paused and `super` displays an insufficient power dialog encouraging the user to attach the computer to a power adapter.
 
-As a default, the `super` workflow remains paused and the dialog remains open until the user connects a power adapter. Alternately, you can also set an [interactive dialog timeout](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts), in which case a timer is also displayed in the dialog.
+As a default, the `super` workflow remains paused and the dialog remains open until the user connects a power adapter. Alternately, you can also set an [interactive dialog timeout](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts), in which case a timer is also displayed in the dialog.
 
-If this workflow pause times out or there is no currently logged-in user when `super` initially detects that there is insufficient battery power, then the workflow exits and automatically tries again later based on the [error deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior#error-deferral-timer).
+If this workflow pause times out or there is no currently logged-in user when `super` initially detects that there is insufficient battery power, then the workflow exits and automatically tries again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior#error-deferral-timer).
 
 __The power required dialog__
 
@@ -141,6 +141,6 @@ Delete locally saved configuration in the main `super` settings file and delete 
 __Command option examples:__  
 `--reset-super` or `-x` or `-X`
 
-Sometimes the main `super` settings file may contain previously configured options and workflow caches that are causing unexpected results, so resetting this can help resolve issues. This option cannot be set via a MDM configuration profile. However, any other options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect as long as the `super` workflow remains active.
+Sometimes the main `super` settings file may contain previously configured options and workflow caches that are causing unexpected results, so resetting this can help resolve issues. This option cannot be set via a MDM configuration profile. However, any other options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect as long as the `super` workflow remains active.
 
-__This option does not delete any [local credential options](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials), [Jamf Pro API credential options](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials), or [advanced alternate configurations](https://github.com/Macjutsu/super/wiki/Advanced-Alternate-Configurations).__ However, you can also use this option along with the `--auth-delete-all` option to also delete any saved [local credential options](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials) or [Jamf Pro API credential options](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials). Additionally, you can use the [--config-delete-all](https://github.com/Macjutsu/super/wiki/Advanced-Alternate-Configurations) option to disable and delete any advanced alternate configurations.
+__This option does not delete any [local credential options](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials), [Jamf Pro API credential options](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials), or [advanced alternate configurations](https://github.com/Macjutsu/super-beta-wiki/wiki/Advanced-Alternate-Configurations).__ However, you can also use this option along with the `--auth-delete-all` option to also delete any saved [local credential options](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials) or [Jamf Pro API credential options](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials). Additionally, you can use the [--config-delete-all](https://github.com/Macjutsu/super-beta-wiki/wiki/Advanced-Alternate-Configurations) option to disable and delete any advanced alternate configurations.

@@ -1,6 +1,6 @@
 In addition to installing [macOS updates and upgrades](https://support.apple.com/guide/deployment/about-software-updates-depc4c80847a), `super` can also install non-system items. In fact, `super` automatically installs available non-system Apple software updates during a restart validation workflow that runs immediately after the system restarts from a macOS update or upgrade. Alternately, `super` can be configured to install non-system items without restarting or as a standalone workflow.
 
-Also keep in mind, there are additional [alternate workflow options](https://github.com/Macjutsu/super/wiki/Alternate-Workflows) that can further adjust the `super` workflow behavior.
+Also keep in mind, there are additional [alternate workflow options](https://github.com/Macjutsu/super-beta-wiki/wiki/Alternate-Workflows) that can further adjust the `super` workflow behavior.
 
 ## Install Non-System Apple Software Updates Without Restarting
 

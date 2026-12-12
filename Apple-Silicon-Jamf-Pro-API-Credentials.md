@@ -2,7 +2,7 @@ __Even with root privileges, 'super' cannot enforce software updates on Mac comp
 
 For Mac computers with Apple silicon on macOS 11.5 or later, `super` supports a MDM push software update enforcement workflow via [Jamf Pro API](https://developer.jamf.com/jamf-pro/docs/jamf-pro-api-overview) credentials. On older systems, the Jamf Pro API credentials are still validated and saved, but the MDM push software update workflow is not attempted until the system is at least macOS 11.5.
 
-Alternately, for Mac computers with Apple silicon, `super` also supports more reliable and performant workflows that update via [local update credentials](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials).
+Alternately, for Mac computers with Apple silicon, `super` also supports more reliable and performant workflows that update via [local update credentials](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials).
 
 __Only one Apple silicon authentication method is allowed at a time. If you specify multiple authentication methods, then only one will be saved via the priority order as follows: local end user's password, then an existing local account, then the local "super" service account, Jamf Pro API client/secret credentials, and finally Jamf Pro API username/password credentials.__
 
@@ -10,7 +10,7 @@ __Only one Apple silicon authentication method is allowed at a time. If you spec
 
 In order to send a managed software update request via the Jamf Pro API, `super` must know the computer's Jamf Computer ID __and on Jamf Pro 11.28+ the computer's Jamf Management ID__. Although the `super` workflow can automatically resolve the computer's Jamf Computer ID via the `jamf recon` command, there is no method to automatically resolve the computer's Jamf Management ID.
 
-__Therefore, in order for the `super` workflow to send managed software update requests using Jamf Pro 11.28+, you are required to deploy the following two settings via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy#mdm-configuration-profile).__
+__Therefore, in order for the `super` workflow to send managed software update requests using Jamf Pro 11.28+, you are required to deploy the following two settings via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy#mdm-configuration-profile).__
 
 __Configuration profile example:__  
 `<key>AuthJamfComputerID</key>`  
@@ -42,7 +42,7 @@ __Command option example:__
 `--auth-jamf-account='superapi'`  
 `--auth-jamf-password='ThisIs@Test'`
 
-When deploying `super` using the command line, if either the account name or password contains any special characters or spaces, then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super/wiki/Jamf-Pro-Deployment#jamf-pro-policy), do not use single quotes.
+When deploying `super` using the command line, if either the account name or password contains any special characters or spaces, then you should surround the text with single `'` quotes. However, when deploying `super` using a [Jamf Pro Policy with Script Parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Jamf-Pro-Deployment#jamf-pro-policy), do not use single quotes.
 
 __Jamf Pro Policy Script Parameters example:__  
 `--auth-jamf-account=superapi`  
@@ -119,7 +119,7 @@ The default behavior for `super` is to automatically discover the Jamf Pro manag
 
 ## User Authentication MDM Failover
 
-The unfortunate truth is that the MDM update workflow is too complicated to be reliable. If the MDM workflow fails, the default behavior of `super` is to automatically try again later based on the [error deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior).
+The unfortunate truth is that the MDM update workflow is too complicated to be reliable. If the MDM workflow fails, the default behavior of `super` is to automatically try again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior).
 
 Alternately, the user authentication MDM failover option allows the currently logged-in user to provide local authentication so the update workflow can continue even if the MDM workflow fails.
 

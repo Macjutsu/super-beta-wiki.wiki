@@ -1,6 +1,6 @@
-First, it's important to understand that when there is no actively logged-in user, the `super` workflow automatically continues (to install and/or restart) without any user interaction. However, [the default `super` workflow when there is an actively logged-in user](https://github.com/Macjutsu/super/wiki/Deferral-Behavior) is not ideal if you want to immediately start installing and/or restarting. For example, if you prefer to have your `super` workflow initiated by the user using a management tool like [Jamf Pro's Self Service +](https://learn.jamf.com/r/en-US/self-service-plus-documentation/Jamf_Self_Service_Plus_for_macOS), then you need to enable additional `super` options for the best user experience.
+First, it's important to understand that when there is no actively logged-in user, the `super` workflow automatically continues (to install and/or restart) without any user interaction. However, [the default `super` workflow when there is an actively logged-in user](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior) is not ideal if you want to immediately start installing and/or restarting. For example, if you prefer to have your `super` workflow initiated by the user using a management tool like [Jamf Pro's Self Service +](https://learn.jamf.com/r/en-US/self-service-plus-documentation/Jamf_Self_Service_Plus_for_macOS), then you need to enable additional `super` options for the best user experience.
 
-Also, keep in mind, there are additional [alternate workflow options](https://github.com/Macjutsu/super/wiki/Alternate-Workflows) that can further adjust the `super` workflow behavior.
+Also, keep in mind, there are additional [alternate workflow options](https://github.com/Macjutsu/super-beta-wiki/wiki/Alternate-Workflows) that can further adjust the `super` workflow behavior.
 
 ## Install Now
 
@@ -50,7 +50,7 @@ __Configuration profile example:__
 `<key>WorkflowOnlyDownload</key>`  
 `<true/>`
 
-This `super` option is designed to work along with the `--workflow-install-now` option to significantly reduce the wait time for user-initiated macOS update or upgrade workflows. However, it's important to note that this option does not set the [workflow schedule zero-day date](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior).
+This `super` option is designed to work along with the `--workflow-install-now` option to significantly reduce the wait time for user-initiated macOS update or upgrade workflows. However, it's important to note that this option does not set the [workflow schedule zero-day date](https://github.com/Macjutsu/super-beta-wiki/wiki/Workflow-Schedule-Behavior).
 
 For computers managed by [Jamf Pro](https://www.jamf.com/products/jamf-pro/), this workflow also automatically collects inventory after the macOS update or upgrade has been successfully downloaded. This feature can be used along with [a `super` downloaded status Jamf Pro inventory Extension Attribute script](https://github.com/Macjutsu/super/tree/main/Super-Friends/Jamf-Pro) to enable further automation.
 

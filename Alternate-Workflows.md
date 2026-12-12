@@ -1,6 +1,6 @@
 If there is no actively logged-in user (the system is at the login window), then the default `super` workflow automatically downloads and installs any macOS updates requiring a restart. Conversely, if a user is actively logged in and the `super` workflow has successfully downloaded an update that requires a restart, then the default behavior is to ask the user if they want to restart now or defer until later.
 
-The options below offer alternate workflow behaviors that can be especially helpful when using `super` to deploy non-system updates or when used with [temporary `super` workflows](https://github.com/Macjutsu/super/wiki/Advanced-Alternate-Configurations).
+The options below offer alternate workflow behaviors that can be especially helpful when using `super` to deploy non-system updates or when used with [temporary `super` workflows](https://github.com/Macjutsu/super-beta-wiki/wiki/Advanced-Alternate-Configurations).
 
 ## Require an Active User
 
@@ -34,7 +34,7 @@ __Configuration profile example:__
 
 __DO NOT USE this option if you want to perform macOS updates or upgrades. This option is literally designed for the case when you do not want to perform a macOS update but you still want to enforce a system restart.__
 
-This option can also be used along with the [`--install-jamf-policy-triggers`](https://github.com/Macjutsu/super/wiki/Install-Jamf-Pro-Policies) and `--workflow-disable-update-check` options to specify a workflow that will only install Jamf Pro Policies and then forcibly restart the computer.
+This option can also be used along with the [`--install-jamf-policy-triggers`](https://github.com/Macjutsu/super-beta-wiki/wiki/Install-Jamf-Pro-Policies) and `--workflow-disable-update-check` options to specify a workflow that will only install Jamf Pro Policies and then forcibly restart the computer.
 
 __The restart without updates dialog__
 
@@ -60,11 +60,11 @@ __Configuration profile example:__
 
 __DO NOT USE this option if you want to perform macOS updates or upgrades. This option is literally designed for the case when you do not want to perform any Apple software updates.__
 
-This option is most commonly used for a workflow where you only want to install the `super` items without actually starting a macOS update or upgrade workflow. This option can also be used along with the [`--install-jamf-policy-triggers`](https://github.com/Macjutsu/super/wiki/Install-Jamf-Pro-Policies) and/or `--workflow-restart-without-updates` options.
+This option is most commonly used for a workflow where you only want to install the `super` items without actually starting a macOS update or upgrade workflow. This option can also be used along with the [`--install-jamf-policy-triggers`](https://github.com/Macjutsu/super-beta-wiki/wiki/Install-Jamf-Pro-Policies) and/or `--workflow-restart-without-updates` options.
 
 Obviously, the `--workflow-disable-update-check` option cannot be used along with the `--workflow-only-download` options.
 
-Lastly, you can use the `--workflow-disable-update-check` option along with the [`--reset-super`](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy) and [`--auth-delete-all`](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials) options to fully disable any active or deferred `super` workflows. With this combination of options, all local `super` settings and credentials are deleted and any existing `super` processes are killed.
+Lastly, you can use the `--workflow-disable-update-check` option along with the [`--reset-super`](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy) and [`--auth-delete-all`](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials) options to fully disable any active or deferred `super` workflows. With this combination of options, all local `super` settings and credentials are deleted and any existing `super` processes are killed.
 
 ## Disable Automatic Relaunch
 
@@ -82,7 +82,7 @@ __Configuration profile example:__
 
 As a default, if the `super` workflow completes (for example, when macOS is already on the latest version that is available and/or allowed), `super` automatically relaunches every 360 minutes (6 hours) to check for the availability of new macOS software. Additionally, every time `super` starts up, it also checks for settings deployed via configuration profile.
 
-While the `--workflow-disable-relaunch` option disables this behavior, you can also adjust the timing of the automatic relaunch via the [`--deferral-timer-workflow-relaunch`](https://github.com/Macjutsu/super/wiki/Deferral-Behavior) option.
+While the `--workflow-disable-relaunch` option disables this behavior, you can also adjust the timing of the automatic relaunch via the [`--deferral-timer-workflow-relaunch`](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior) option.
 
 ## Reset `super` After Completion
 
@@ -94,8 +94,8 @@ __Command option example:__
 __Command option disable example:__  
 `--workflow-reset-super-after-completion-off`
 
-This option can only be enabled or deployed via command line. It's useful for specifying an alternate temporary `super` workflow that's only active until successful completion. For example, combining this option with the [`--install-macos-major-upgrades`](https://github.com/Macjutsu/super/wiki/Install-macOS-Updates-and-Upgrades) option allows `super` to perform a macOS major upgrade and then return to the default behavior of only targeting macOS minor updates.
+This option can only be enabled or deployed via command line. It's useful for specifying an alternate temporary `super` workflow that's only active until successful completion. For example, combining this option with the [`--install-macos-major-upgrades`](https://github.com/Macjutsu/super-beta-wiki/wiki/Install-macOS-Updates-and-Upgrades) option allows `super` to perform a macOS major upgrade and then return to the default behavior of only targeting macOS minor updates.
 
-Further, you can combine this option with the [`--workflow-install-now`](https://github.com/Macjutsu/super/wiki/User-Initiated-Workflows) option to allow for a temporary user-initiated mac OS upgrade workflow that, again, after completion will return `super` back to a default workflow.
+Further, you can combine this option with the [`--workflow-install-now`](https://github.com/Macjutsu/super-beta-wiki/wiki/User-Initiated-Workflows) option to allow for a temporary user-initiated mac OS upgrade workflow that, again, after completion will return `super` back to a default workflow.
 
 Keep in mind that managed settings deployed via configuration profile always remain active and will override any command line options. As such, it's best to keep "always configured" `super` options deployed via configuration profiles and "temporary" `super` options deployed via command line.

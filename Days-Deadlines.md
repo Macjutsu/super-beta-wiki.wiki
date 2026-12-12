@@ -1,14 +1,14 @@
-If there is no actively logged-in user (the system is at the login window), then [the default `super` workflow](https://github.com/Macjutsu/super/wiki/Alternate-Workflows) automatically downloads and installs any macOS updates requiring a restart. Conversely, if a user is actively logged in and the `super` workflow has successfully downloaded an update that requires a restart, then the default behavior is to ask the user if they want to restart now or defer until later.
+If there is no actively logged-in user (the system is at the login window), then [the default `super` workflow](https://github.com/Macjutsu/super-beta-wiki/wiki/Alternate-Workflows) automatically downloads and installs any macOS updates requiring a restart. Conversely, if a user is actively logged in and the `super` workflow has successfully downloaded an update that requires a restart, then the default behavior is to ask the user if they want to restart now or defer until later.
 
 Days deadlines allow you to specify the maximum number of days after that the user is allowed to defer after the workflow zero day. You can set multiple days deadlines with one of each type: focus, soft, and hard.
 
-Also, keep in mind that these deferral options do not specify when a `super` workflow is started or active. As such, there are a variety of other [workflow scheduling options](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior) that can be used to ensure that deferred dialogs and notifications fall within your specified times.
+Also, keep in mind that these deferral options do not specify when a `super` workflow is started or active. As such, there are a variety of other [workflow scheduling options](https://github.com/Macjutsu/super-beta-wiki/wiki/Workflow-Schedule-Behavior) that can be used to ensure that deferred dialogs and notifications fall within your specified times.
 
 ## Workflow Zero Date
 
 All `super` workflows also have a zero date (and time) defined at the beginning of a `super` workflow. All day-based `super` options rely on the zero date as the "starting" time of the workflow. For example, if you have a days deadline option set for "2 days", the deadline would be active 2 days after zero day.
 
-The default `super` behavior automatically sets the workflow zero date to the date (and time) when the workflow target is initially selected or a new Apple software update/upgrade becomes available. Alternately, there are a variety of [workflow scheduling options](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior) that can modify the workflow zero date.
+The default `super` behavior automatically sets the workflow zero date to the date (and time) when the workflow target is initially selected or a new Apple software update/upgrade becomes available. Alternately, there are a variety of [workflow scheduling options](https://github.com/Macjutsu/super-beta-wiki/wiki/Workflow-Schedule-Behavior) that can modify the workflow zero date.
 
 ## Focus Days Deadline
 
@@ -24,11 +24,11 @@ __Configuration Profile Example:__
 `<key>DeadlineDaysFocus</key>`  
 `<string>3</string>`
 
-When used along with the `--deadline-days-soft` or `--deadline-days-hard` options, logically the `--deadline-days-focus` value must always be the least number of days. Also, other maximum [count deadlines](https://github.com/Macjutsu/super/wiki/Count-Deadlines) or [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines) that have passed can override the focus days deadline.
+When used along with the `--deadline-days-soft` or `--deadline-days-hard` options, logically the `--deadline-days-focus` value must always be the least number of days. Also, other maximum [count deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that have passed can override the focus days deadline.
 
-You should also consider setting the [`--deferral-timer-focus`](https://github.com/Macjutsu/super/wiki/Deferral-Behavior) option, otherwise the focus deferral timer is based on [the default deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior).
+You should also consider setting the [`--deferral-timer-focus`](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior) option, otherwise the focus deferral timer is based on [the default deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior).
 
-When using the [`--test-mode`](https://github.com/Macjutsu/super/wiki/Testing-and-Validation) option, you can simulate being past the maximum focus days deadline by specifying a value of "0":  
+When using the [`--test-mode`](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-and-Validation) option, you can simulate being past the maximum focus days deadline by specifying a value of "0":  
 `--deadline-days-focus=0`
 
 ## Soft Days Deadline
@@ -45,11 +45,11 @@ __Configuration Profile Example:__
 `<key>DeadlineDaysSoft</key>`  
 `<string>5</string>`
 
-When used along with the `--deadline-days-focus` or `--deadline-days-hard` options, logically the `--deadline-days-soft` value must always be more than the `--deadline-days-focus` value and less than the `--deadline-days-hard` value. Also, other maximum [count deadlines](https://github.com/Macjutsu/super/wiki/Count-Deadlines) or [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines) that have passed can override the soft days deadline.
+When used along with the `--deadline-days-focus` or `--deadline-days-hard` options, logically the `--deadline-days-soft` value must always be more than the `--deadline-days-focus` value and less than the `--deadline-days-hard` value. Also, other maximum [count deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that have passed can override the soft days deadline.
 
-The date and time display can also be [customized via script parameters](https://github.com/Macjutsu/super/wiki/Display-Language).
+The date and time display can also be [customized via script parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Language).
 
-When using the [`--test-mode`](https://github.com/Macjutsu/super/wiki/Testing-and-Validation) option, you can simulate being past the maximum soft days deadline by specifying a value of "0":  
+When using the [`--test-mode`](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-and-Validation) option, you can simulate being past the maximum soft days deadline by specifying a value of "0":  
 `--deadline-days-soft=0`
 
 __The days/date deadline update dialog__
@@ -74,11 +74,11 @@ __Configuration Profile Example:__
 `<key>DeadlineDaysHard</key>`  
 `<string>7</string>`
 
-When used along with the `--deadline-days-focus` or `--deadline-days-soft` options, logically the `--deadline-days-hard` value must always be the most number of days. Also, other maximum [count deadlines](https://github.com/Macjutsu/super/wiki/Count-Deadlines) or [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines) that have passed can override the soft days deadline.
+When used along with the `--deadline-days-focus` or `--deadline-days-soft` options, logically the `--deadline-days-hard` value must always be the most number of days. Also, other maximum [count deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that have passed can override the soft days deadline.
 
-The date and time display can also be [customized via script parameters](https://github.com/Macjutsu/super/wiki/Display-Language).
+The date and time display can also be [customized via script parameters](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Language).
 
-When using the [`--test-mode`](https://github.com/Macjutsu/super/wiki/Testing-and-Validation) option, you can simulate being past the maximum hard days deadline by specifying a value of "0":  
+When using the [`--test-mode`](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-and-Validation) option, you can simulate being past the maximum hard days deadline by specifying a value of "0":  
 `--deadline-days-hard=0`
 
 __The days/date deadline update dialog__
@@ -91,7 +91,7 @@ __The hard days/date deadline restart notification__
 
 ## Apple Silicon User Authentication
 
-For computers with Apple silicon, [saved local authentication](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials) or [saved MDM authentication](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials) is required to enforce deadline workflows that target macOS updates or upgrades. Therefore, if you do not specify a saved authentication option, and the workflow target is a macOS update or upgrade, then the user is prompted for their local password even if a soft or hard date deadline has passed.
+For computers with Apple silicon, [saved local authentication](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials) or [saved MDM authentication](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials) is required to enforce deadline workflows that target macOS updates or upgrades. Therefore, if you do not specify a saved authentication option, and the workflow target is a macOS update or upgrade, then the user is prompted for their local password even if a soft or hard date deadline has passed.
 
 __The days/date deadline authentication dialog__
 
@@ -104,7 +104,7 @@ Use this option to restart the automatically selected zero-day date and time, th
 __Command option example:__  
 `--deadline-days-restart-all`
 
-This option cannot be set via a MDM configuration profile. However, if you also use the [`--workflow-zero-date-manual`](https://github.com/Macjutsu/super/wiki/Alternate-Workflows) option to override the automatically selected zero day, this also overrides the restart days deadlines option.
+This option cannot be set via a MDM configuration profile. However, if you also use the [`--workflow-zero-date-manual`](https://github.com/Macjutsu/super-beta-wiki/wiki/Alternate-Workflows) option to override the automatically selected zero day, this also overrides the restart days deadlines option.
 
 ## Delete All Days Deadlines
 
@@ -113,4 +113,4 @@ Delete all locally set maximum days deadlines, thus returning to the default of 
 __Command option example:__  
 `--deadline-days-delete-all`
 
-This option cannot be set via a MDM configuration profile. However, any other deadline options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect.
+This option cannot be set via a MDM configuration profile. However, any other deadline options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect.

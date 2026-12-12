@@ -1,4 +1,4 @@
-In addition to the standard methods of configuring a single main `super` workflow [via command line and MDM configuration profiles](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy), you can also create multiple alternate configurations that can be used to start a variety of different `super` workflows on demand.
+In addition to the standard methods of configuring a single main `super` workflow [via command line and MDM configuration profiles](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy), you can also create multiple alternate configurations that can be used to start a variety of different `super` workflows on demand.
 
 ## Understanding Advanced Alternate Configurations
 
@@ -10,7 +10,7 @@ These advanced alternate configuration settings files are stored in the __/Libra
 
 If you deploy your `super` alternate configuration settings files using traditional file copy or package methods, then you can also take advantage of code signing to ensure the settings files aren't tampered with. Code signing of alternate configuration preference files is entirely optional, but if a preference file has been code signed, then it must be valid for `super` to accept it. Therefore, `super` will not accept any code signed alternate configuration preference files that have been modified from their original signed state.
 
-While none of the `--config-*` options documented below can generate code-signed alternate configuration settings files,you can use built-in Apple command-line tools(https://macblog.org/sign-scripts/) to sign these files after `super` has created them. You can further secure your workflows by requiring that all alternate configuration settings files are code-signed with a matching identifier. You can enable this security feature using the following option that can __ONLY__ be deployed via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy).
+While none of the `--config-*` options documented below can generate code-signed alternate configuration settings files,you can use built-in Apple command-line tools(https://macblog.org/sign-scripts/) to sign these files after `super` has created them. You can further secure your workflows by requiring that all alternate configuration settings files are code-signed with a matching identifier. You can enable this security feature using the following option that can __ONLY__ be deployed via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy).
 
 __Configuration profile example:__  
 `<key>ConfigCodeSignature</key>`  
@@ -81,7 +81,7 @@ __Command option disable example:__
 
 Workflow options in the default configuration take priority over similar options in the main `super` configuration.
 
-Additionally, specific options that are only found in the main `super` configuration are also used in the resulting workflow. Further, all options (unique or conflicting) that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy) take priority over all local configuration settings.
+Additionally, specific options that are only found in the main `super` configuration are also used in the resulting workflow. Further, all options (unique or conflicting) that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy) take priority over all local configuration settings.
 
 ## Start a Temporary Configuration
 
@@ -95,7 +95,7 @@ __Command option disable example:__
 
 Workflow options in the temporary configuration take priority over __BOTH__ the default configuration and the main `super` configuration. However, once the workflow defined by the temporary configuration has completed, `super` returns to the default configuration or the main `super` configuration (if there is no alternate default configuration).
 
-Additionally, specific options that are only found in the main `super` configuration are also used in the resulting workflow. Further, all options (unique or conflicting) that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy) take priority over all local configuration settings unless you also configure the `ConfigTempOverride` key.
+Additionally, specific options that are only found in the main `super` configuration are also used in the resulting workflow. Further, all options (unique or conflicting) that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy) take priority over all local configuration settings unless you also configure the `ConfigTempOverride` key.
 
 ## Allow Temporary Configuration Override
 
@@ -105,7 +105,7 @@ __Configuration profile example:__
 `<key>ConfigTempOverride</key>`  
 `<true/>`
 
-To prevent workflow tampering, this option can __ONLY__ be deployed via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy).
+To prevent workflow tampering, this option can __ONLY__ be deployed via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy).
 
 ## Display Configuration Status
 

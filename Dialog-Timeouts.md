@@ -2,11 +2,11 @@ As a default, `super` dialogs (that appear in the middle of the screen and are e
 
 Obviously, waiting indefinitely for a user that may never respond prevents the `super` workflow from continuing. Thus, there are several options for controlling dialog timeouts so the `super` workflow can continue or try again later.
 
-When a dialog timeout expires, each dialog type has unique behavior, as detailed below. Also, if possible given other [display customization options](https://github.com/Macjutsu/super/wiki/Display-Customization), the countdown of the timeout is displayed in dialogs.
+When a dialog timeout expires, each dialog type has unique behavior, as detailed below. Also, if possible given other [display customization options](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Customization), the countdown of the timeout is displayed in dialogs.
 
 ## Dialog Timeout Option Overrides
 
-For all dialog timeout options, times less than 60 seconds or more than 86400 seconds (1 day) are rounded accordingly. Also, if any [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines) are soon, then any dialog timeout option times above 120 seconds (2 minutes) are reduced to 120 seconds. Finally, note that the `--test-mode`(https://github.com/Macjutsu/super/wiki/Testing-and-Validation) option will temporarily override dialog timeouts.
+For all dialog timeout options, times less than 60 seconds or more than 86400 seconds (1 day) are rounded accordingly. Also, if any [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) are soon, then any dialog timeout option times above 120 seconds (2 minutes) are reduced to 120 seconds. Finally, note that the `--test-mode`(https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-and-Validation) option will temporarily override dialog timeouts.
 
 ## Default Dialog Timeout
 
@@ -40,9 +40,9 @@ __Configuration profile example:__
 
 Using this option overrides the user authentication dialog default behavior of never timing out or any timeout set via the `--dialog-timeout-default` option.
 
-If the user doesn't authenticate the macOS update/upgrade within this timeout, then the `super` workflow exits and tries again later based on the [error deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior).
+If the user doesn't authenticate the macOS update/upgrade within this timeout, then the `super` workflow exits and tries again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior).
 
-If you are also using any other [display customization options](https://github.com/Macjutsu/super/wiki/Display-Customization), a limitation of IBM Notifier prevents the dialog timeout countdown from being displayed in the user authentication dialog. However, the timeout still expires in the specified time.
+If you are also using any other [display customization options](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Customization), a limitation of IBM Notifier prevents the dialog timeout countdown from being displayed in the user authentication dialog. However, the timeout still expires in the specified time.
 
 __The dialog timeout in a user authentication dialog__
 
@@ -64,9 +64,9 @@ __Configuration profile example:__
 
 Using this option overrides the user choice dialog default behavior of never timing out or any timeout set via the `--dialog-timeout-default` option.
 
-If the user choice dialog timeout expires, then the `super` workflow is automatically deferred. This also increments the counter of any `--deadline-count-soft` or `--deadline-count-hard` [count deadline options](https://github.com/Macjutsu/super/wiki/Count-Deadlines).
+If the user choice dialog timeout expires, then the `super` workflow is automatically deferred. This also increments the counter of any `--deadline-count-soft` or `--deadline-count-hard` [count deadline options](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines).
 
-If you are also using the [`--deferral-timer-menu`](https://github.com/Macjutsu/super/wiki/Deferral-Behavior) option or any other [display customization options](https://github.com/Macjutsu/super/wiki/Display-Customization), a limitation of IBM Notifier prevents the dialog timeout countdown from being displayed in the restart or defer dialog. However, the timeout still expires in the specified time.
+If you are also using the [`--deferral-timer-menu`](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior) option or any other [display customization options](https://github.com/Macjutsu/super-beta-wiki/wiki/Display-Customization), a limitation of IBM Notifier prevents the dialog timeout countdown from being displayed in the restart or defer dialog. However, the timeout still expires in the specified time.
 
 __The dialog timeout in a user choice dialog__
 
@@ -88,7 +88,7 @@ __Configuration profile example:__
 
 Using this option overrides the scheduled install user choice dialog default behavior of never timing out or any timeout set via the `--dialog-timeout-default` option.
 
-If the user scheduled install dialog timeout expires, then the `super` workflow is automatically deferred. This also increments the counter of any `--deadline-count-soft` or `--deadline-count-hard` [count deadline options](https://github.com/Macjutsu/super/wiki/Count-Deadlines).
+If the user scheduled install dialog timeout expires, then the `super` workflow is automatically deferred. This also increments the counter of any `--deadline-count-soft` or `--deadline-count-hard` [count deadline options](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines).
 
 The countdown of the dialog timeout is always displayed in the scheduled install user choice dialog.
 
@@ -122,7 +122,7 @@ __The dialog timeout in a soft deadline dialog__
 
 ## Insufficient Storage Dialog Timeout
 
-Set an automatic timeout for the [insufficient storage dialog](https://github.com/Macjutsu/super/wiki/Testing-and-Validation) in seconds.
+Set an automatic timeout for the [insufficient storage dialog](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-and-Validation) in seconds.
 
 __Command option example:__  
 `--dialog-timeout-insufficient-storage=1800`
@@ -136,7 +136,7 @@ __Configuration profile example:__
 
 Using this option overrides the insufficient storage dialog default behavior of never timing out or any timeout set via the `--dialog-timeout-default` option.
 
-If the user is unable to reclaim enough free storage space available before the dialog timeout, then the workflow exits and tries again later based on the [error deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior).
+If the user is unable to reclaim enough free storage space available before the dialog timeout, then the workflow exits and tries again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior).
 
 The countdown of the dialog timeout is always displayed in the insufficient storage dialog.
 
@@ -146,7 +146,7 @@ __The dialog timeout in an insufficient storage dialog__
 
 ## Power Required Dialog Timeout
 
-Set an automatic timeout for the [power required dialog](https://github.com/Macjutsu/super/wiki/Testing-and-Validation) in seconds.
+Set an automatic timeout for the [power required dialog](https://github.com/Macjutsu/super-beta-wiki/wiki/Testing-and-Validation) in seconds.
 
 __Command option example:__  
 `--dialog-timeout-power-required=1800`
@@ -160,7 +160,7 @@ __Configuration profile example:__
 
 Using this option overrides the power required dialog interactive dialog default behavior of never timing out or any timeout set via the `--dialog-timeout-default` option.
 
-If the user is unable to attach the Mac to a power adapter before the timeout, then the workflow exits and tries again later based on the [error deferral timer](https://github.com/Macjutsu/super/wiki/Deferral-Behavior).
+If the user is unable to attach the Mac to a power adapter before the timeout, then the workflow exits and tries again later based on the [error deferral timer](https://github.com/Macjutsu/super-beta-wiki/wiki/Deferral-Behavior).
 
 The countdown of the dialog timeout is always displayed in the power required dialog.
 
@@ -175,4 +175,4 @@ Delete all locally set dialog timeouts, thus returning to the default behavior o
 __Command option example:__  
 `--dialog-timeout-delete-all`
 
-This option cannot be set via a MDM configuration profile. However, any other dialog timeout options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect.
+This option cannot be set via a MDM configuration profile. However, any other dialog timeout options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect.

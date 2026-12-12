@@ -4,7 +4,7 @@ Deploying `super` via Jamf Pro requires only a single policy, but in most cases,
 
 While many of the `super` options can be deployed via either a command option or MDM configuration profile, several features of `super` can only be deployed via MDM configuration profile. Also, don't forget that multiple payloads can be deployed via a single combined `super` MDM configuration profile.
 
-In addition to the configuration payloads listed on this page, you should also consider deploying [configuration payloads to manage the built-in Apple software update service](https://github.com/Macjutsu/super/wiki/Apple-Software-Update-Settings).
+In addition to the configuration payloads listed on this page, you should also consider deploying [configuration payloads to manage the built-in Apple software update service](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Software-Update-Settings).
 
 ### Profile Payload for `super` Options
 
@@ -27,9 +27,9 @@ __A custom configuration profile in Jamf Pro__
 
 ![A custom configuration profile in Jamf Pro](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/5.1.x/Jamf-Pro-Custom-Example-Profile.png)
 
-### Profile Payload For [Creating a `super` Service Account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials)
+### Profile Payload For [Creating a `super` Service Account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials)
 
-If you want `super` to [create a local service account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Local-Credentials) via Jamf Pro, you must also deploy a [Privacy Preferences Policy Control (PPPC) configuration payload](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a). Specifically, you must allow the "SystemPolicySysAdminFiles" privilege for the `/usr/local/jamf/bin/jamf` and `com.jamf.management.Jamf` application identifiers.
+If you want `super` to [create a local service account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Local-Credentials) via Jamf Pro, you must also deploy a [Privacy Preferences Policy Control (PPPC) configuration payload](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a). Specifically, you must allow the "SystemPolicySysAdminFiles" privilege for the `/usr/local/jamf/bin/jamf` and `com.jamf.management.Jamf` application identifiers.
 
 Again, the `super` repository contains a complete [example MDM Configuration Profile](https://github.com/Macjutsu/super/blob/main/Example-MDM/Super-Service-Account-Jamf-Pro-PPPC.mobileconfig) to allow Jamf Pro to create the `super` service account. After the creation of the local `super` service account on the system, you can remove this configuration payload.
 
@@ -39,11 +39,11 @@ __A PPPC configuration profile in Jamf Pro__
 
 ![A PPPC configuration profile in Jamf Pro](https://github.com/Macjutsu/super/blob/main/Example-Screenshots/5.1.x/Jamf-Pro-PPPC2-Profile.png)
 
-### Profile Payload For The [Jamf Pro API Service Account](https://github.com/Macjutsu/super/wiki/Apple-Silicon-Jamf-Pro-API-Credentials)
+### Profile Payload For The [Jamf Pro API Service Account](https://github.com/Macjutsu/super-beta-wiki/wiki/Apple-Silicon-Jamf-Pro-API-Credentials)
 
 In order to send a managed software update request via the Jamf Pro API, `super` must know the computer's Jamf Computer ID __and on Jamf Pro 11.28+ the computer's Jamf Management ID__. Although the `super` workflow can automatically resolve the computer's Jamf Computer ID via the `jamf recon` command, there is no method to automatically resolve the computer's Jamf Management ID.
 
-__Therefore, in order for the `super` workflow to send managed software update requests using Jamf Pro 11.28+, you are required to deploy the following two settings via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy#mdm-configuration-profile).__
+__Therefore, in order for the `super` workflow to send managed software update requests using Jamf Pro 11.28+, you are required to deploy the following two settings via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy#mdm-configuration-profile).__
 
 __Configuration profile example:__  
 `<key>AuthJamfComputerID</key>`  

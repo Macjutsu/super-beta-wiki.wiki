@@ -2,7 +2,7 @@ If there is no actively logged-in user (the system is at the login window), then
 
 Regardless of the user being logged in or not, there are a variety of reasons why `super` may automatically defer the update workflow until a later time. For example, if `super` detects an error, then it automatically defers until later. More commonly, though, an active user is choosing to defer an update restart until later.
 
-Also, keep in mind that these deferral options do not specify when the `super` workflow is started or active. As such, there are a variety of other [workflow scheduling options](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior) that can be used to ensure that deferred dialogs and notifications fall within your specified times. If a deferral time is not possible given any other [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines), [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines), [workflow schedule options](https://github.com/Macjutsu/super/wiki/Workflow-Schedule-Behavior), or [scheduled install](https://github.com/Macjutsu/super/wiki/Scheduled-Install) then the deferral time is adjusted to match the closest appropriate time. These automatic adjustments always show as warnings in the super.log.
+Also, keep in mind that these deferral options do not specify when the `super` workflow is started or active. As such, there are a variety of other [workflow scheduling options](https://github.com/Macjutsu/super-beta-wiki/wiki/Workflow-Schedule-Behavior) that can be used to ensure that deferred dialogs and notifications fall within your specified times. If a deferral time is not possible given any other [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines), [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines), [workflow schedule options](https://github.com/Macjutsu/super-beta-wiki/wiki/Workflow-Schedule-Behavior), or [scheduled install](https://github.com/Macjutsu/super-beta-wiki/wiki/Scheduled-Install) then the deferral time is adjusted to match the closest appropriate time. These automatic adjustments always show as warnings in the super.log.
 
 ## Setup Assistant Deferral
 
@@ -22,7 +22,7 @@ If the workflow target is a [macOS minor update (not a macOS major upgrade)](htt
 
 Further, the built-in system automatic macOS update download includes a mandatory incremental rollout mechanism that often prevents the system from downloading the update until a few days after its initial release. In other words, the `super` workflow may have to wait several days for the system to choose when to automatically download new macOS updates.
 
-Keep in mind, there are several other workflow options that may override this automatic deferral behavior, including the [`--workflow-install-now`](https://github.com/Macjutsu/super/wiki/User-Initiated-Workflows) option, any [scheduled installations](https://github.com/Macjutsu/super/wiki/Scheduled-Install), and any pending [days deadlines](https://github.com/Macjutsu/super/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super/wiki/Date-Deadlines) that are within 24 hours of ending.
+Keep in mind, there are several other workflow options that may override this automatic deferral behavior, including the [`--workflow-install-now`](https://github.com/Macjutsu/super-beta-wiki/wiki/User-Initiated-Workflows) option, any [scheduled installations](https://github.com/Macjutsu/super-beta-wiki/wiki/Scheduled-Install), and any pending [days deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines) or [date deadlines](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines) that are within 24 hours of ending.
 
 ## Default Deferral Timer
 
@@ -62,7 +62,7 @@ __Configuration profile example:__
 
 The time selections are specified with one or more numbers of minutes that are comma separated with no spaces. Times less than 2 minutes or more than 10080 minutes (1 week) are rounded accordingly. Further, regardless of the order you specify in this option, the times are always resorted from shortest to longest.
 
-Finally, if an inactive dialog times out due to [a dialog timeout option](https://github.com/Macjutsu/super/wiki/Dialog-Timeouts), then the default deferral timer is always selected.
+Finally, if an inactive dialog times out due to [a dialog timeout option](https://github.com/Macjutsu/super-beta-wiki/wiki/Dialog-Timeouts), then the default deferral timer is always selected.
 
 __The deferral menu in an update dialog__
 
@@ -82,7 +82,7 @@ __Configuration profile example:__
 `<key>DeferralTimerFocus</key>`  
 `<string>120</string>`
 
-With this option, you must also specify at least one of the deadline focus options: [`--deadline-count-focus`](https://github.com/Macjutsu/super/wiki/Count-Deadlines), [`--deadline-days-focus`](https://github.com/Macjutsu/super/wiki/Days-Deadlines), or [`--deadline-date-focus`](https://github.com/Macjutsu/super/wiki/Date-Deadlines). Times less than 2 minutes or more than 10080 minutes (1 week) are rounded accordingly.
+With this option, you must also specify at least one of the deadline focus options: [`--deadline-count-focus`](https://github.com/Macjutsu/super-beta-wiki/wiki/Count-Deadlines), [`--deadline-days-focus`](https://github.com/Macjutsu/super-beta-wiki/wiki/Days-Deadlines), or [`--deadline-date-focus`](https://github.com/Macjutsu/super-beta-wiki/wiki/Date-Deadlines). Times less than 2 minutes or more than 10080 minutes (1 week) are rounded accordingly.
 
 ## Error Deferral Timer
 
@@ -123,5 +123,5 @@ Reset all locally set deferral timer options to their default setting.
 __Command option example:__  
 `--deferral-timer-reset-all`
 
-This option cannot be set via a MDM configuration profile. However, any other deferral options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect.
+This option cannot be set via a MDM configuration profile. However, any other deferral options that are specified via [a `super` MDM configuration profile](https://github.com/Macjutsu/super-beta-wiki/wiki/Configure-and-Deploy#mdm-configuration-profile) remain in effect.
 
